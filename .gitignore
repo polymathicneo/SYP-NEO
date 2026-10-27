@@ -1,0 +1,15 @@
+# Dependencies
+node_modules/
+package-lock.json
+
+# Environment Variables
+.env
+
+# Database files & logs
+*.db
+*.log
+.system_generated/
+
+# OS metadata
+.DS_Store
+Thumbs.db
