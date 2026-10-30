@@ -4,12 +4,51 @@ package-lock.json
 
 # Environment Variables
 .env
+.env.local
+.env.*.local
 
 # Database files & logs
 *.db
+*.sqlite
+*.sqlite3
+prototype/transit_prototype.db
 *.log
+logs/
 .system_generated/
+
+# IDE & Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
 
 # OS metadata
 .DS_Store
 Thumbs.db
+Desktop.ini
+
+# Build artifacts
+dist/
+build/
+*.tsbuildinfo
+
+# Coverage
+coverage/
+.nyc_output/
+
+# Temporary files
+*.tmp
+*.temp
+.tmp/
+
+# Python prototype
+prototype/__pycache__/
+prototype/*.pyc
+prototype/*.pyo
+prototype/*.pyd
+
+# Firmware build artifacts
+firmware/build/
+firmware/.pio/
+
