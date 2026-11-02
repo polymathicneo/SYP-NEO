@@ -21,7 +21,9 @@ socket.on('disconnect', () => {
 
 // Telemetry updates from Node.js backend (ESP32 → Server → Browser)
 socket.on('bus_location_update', (telemetry) => {
-  updateBusPosition(telemetry);
+  if (typeof updateBusPosition === 'function') {
+    updateBusPosition(telemetry);
+  }
 });
 
 // Seat status change notifications

@@ -71,19 +71,49 @@ function calculateDistanceKm(lat1, lon1, lat2, lon2) {
   return R * c;
 }
 
-// Update live telemetry display and move bus marker
-function updateBusPosition(telemetry) {
-  currentBusCoords = [telemetry.latitude, telemetry.longitude];
-  busMarker.setLatLng(currentBusCoords);
-  map.panTo(currentBusCoords, { animate: true, duration: 1.0 });
+// Safe activity logger fallback
+function safeLog(text, type = '') {
+  if (typeof logActivity === 'function') {
+    logActivity(text, type);
+  } else {
+    console.log(`[TransitLog] ${text}`);
+  }
+}
 
-  document.getElementById('disp-bus-id').innerText = telemetry.busNumber;
-  document.getElementById('disp-speed').innerText = `${telemetry.speedKmh.toFixed(1)} km/h`;
-  document.getElementById('disp-lat').innerText = telemetry.latitude.toFixed(6);
-  document.getElementById('disp-lng').innerText = telemetry.longitude.toFixed(6);
+// Update live telemetry display and move bus marker
+function updateBusPosition(rawTelemetry) {
+  if (!rawTelemetry) return;
+  // Handle direct payload or wrapped { data: ... }
+  const telemetry = rawTelemetry.data || rawTelemetry;
+
+  const lat = Number(telemetry.latitude);
+  const lng = Number(telemetry.longitude);
+  if (isNaN(lat) || isNaN(lng)) return;
+
+  const speedVal = Number(
+    telemetry.speedKmh !== undefined ? telemetry.speedKmh : (telemetry.speed || 0)
+  );
+  const busNum = telemetry.busNumber || telemetry.bus_id || 'BUS-01';
+
+  currentBusCoords = [lat, lng];
+  if (busMarker) {
+    busMarker.setLatLng(currentBusCoords);
+    if (map) map.panTo(currentBusCoords, { animate: true, duration: 1.0 });
+  }
+
+  const busIdEl = document.getElementById('disp-bus-id');
+  const speedEl = document.getElementById('disp-speed');
+  const latEl = document.getElementById('disp-lat');
+  const lngEl = document.getElementById('disp-lng');
+
+  if (busIdEl) busIdEl.innerText = busNum;
+  if (speedEl) speedEl.innerText = `${speedVal.toFixed(1)} km/h`;
+  if (latEl) latEl.innerText = lat.toFixed(6);
+  if (lngEl) lngEl.innerText = lng.toFixed(6);
 
   updateProximityMetrics();
 }
+window.updateBusPosition = updateBusPosition;
 
 // Compute distance to bus, ETA, and nearest stop
 function updateProximityMetrics() {
@@ -219,42 +249,88 @@ const simCoordinates = [
   [27.728900, 85.342100]
 ];
 
+function sendSimulationStep() {
+  simStep = (simStep + 1) % simCoordinates.length;
+  const [lat, lng] = simCoordinates[simStep];
+  const speed = parseFloat((20 + Math.random() * 25).toFixed(1));
+
+  // 1. Immediately update on-screen telemetry and animated map marker (Zero lag!)
+  updateBusPosition({
+    busNumber: 'BUS-01',
+    latitude: lat,
+    longitude: lng,
+    speedKmh: speed,
+    timestamp: new Date().toISOString()
+  });
+
+  // 2. Transmit to Node.js backend over HTTP POST (replicates SIM800L cellular payload)
+  fetch('/api/telemetry', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      imei: '864201040001234',
+      bus_id: 'BUS-01',
+      latitude: lat,
+      longitude: lng,
+      speed: speed
+    })
+  })
+  .then(res => res.json())
+  .then(data => {
+    if (data.success && data.data) {
+      updateBusPosition(data.data);
+    }
+  })
+  .catch(err => {
+    console.warn('Simulation telemetry push error:', err);
+  });
+}
+
 function toggleBusSimulation() {
   const btn = document.getElementById('btn-toggle-sim');
   if (simInterval) {
     clearInterval(simInterval);
     simInterval = null;
-    btn.innerText = '▶ Resume Bus Movement';
+    btn.innerText = '▶ Start Bus Movement';
     btn.className = 'btn-primary';
-    logActivity('Autonomous GPS simulation paused.');
+    safeLog('Autonomous GPS simulation paused.');
   } else {
     btn.innerText = '⏸ Pause Bus Movement';
     btn.className = 'btn-warning';
-    logActivity('Autonomous GPS simulation running (3s step interval)...');
+    safeLog('Autonomous GPS simulation running (3s step interval)...');
 
+    // Execute first step IMMEDIATELY so user gets instant visual feedback
+    sendSimulationStep();
+
+    // Continue repeating every 3 seconds
     simInterval = setInterval(() => {
-      simStep = (simStep + 1) % simCoordinates.length;
-      const [lat, lng] = simCoordinates[simStep];
-      const speed = (20 + Math.random() * 25).toFixed(1);
-
-      fetch('/api/telemetry', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          imei: '864201040001234',
-          bus_id: 'BUS-01',
-          latitude: lat,
-          longitude: lng,
-          speed: parseFloat(speed)
-        })
-      });
+      sendSimulationStep();
     }, 3000);
   }
 }
 
 function resetBusPosition() {
+  if (simInterval) {
+    clearInterval(simInterval);
+    simInterval = null;
+    const btn = document.getElementById('btn-toggle-sim');
+    if (btn) {
+      btn.innerText = '▶ Start Bus Movement';
+      btn.className = 'btn-primary';
+    }
+  }
+
   simStep = 0;
   const [lat, lng] = simCoordinates[0];
+
+  updateBusPosition({
+    busNumber: 'BUS-01',
+    latitude: lat,
+    longitude: lng,
+    speedKmh: 0,
+    timestamp: new Date().toISOString()
+  });
+
   fetch('/api/telemetry', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -265,7 +341,8 @@ function resetBusPosition() {
       longitude: lng,
       speed: 0
     })
-  });
-  logActivity('Bus reset to origin: Central Transit Terminal.');
+  }).catch(() => {});
+
+  safeLog('Bus reset to origin: Central Transit Terminal.');
 }
 
