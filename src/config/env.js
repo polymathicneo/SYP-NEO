@@ -56,6 +56,11 @@ export const config = {
     level: getEnv('LOG_LEVEL', 'info'),
   },
 
+  auth: {
+    jwtSecret: getEnv('JWT_SECRET', 'syp-transit-super-secret-jwt-key-2026'),
+    jwtExpiresIn: getEnv('JWT_EXPIRES_IN', '7d'),
+  },
+
   // Payment gateway configs (optional, for production)
   payments: {
     esewa: {

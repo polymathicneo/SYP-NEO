@@ -32,22 +32,38 @@ function updateSelectedFee() {
 
 async function loadStudentProfile() {
   try {
-    const res = await fetch('/api/college-fees/profile/3');
+    const userId = typeof getLoggedInUserId === 'function' ? getLoggedInUserId() : 3;
+    const headers = typeof getAuthHeaders === 'function' ? getAuthHeaders() : {};
+    const res = await fetch(`/api/college-fees/profile/${userId}`, { headers });
     const data = await res.json();
-    if (data.success) {
-      document.getElementById('pass-student-name').innerText = data.user.fullName;
-      document.getElementById('pass-student-id').innerText = data.user.studentId;
-      document.getElementById('pass-rfid-uid').innerText = data.user.rfidUid;
-      document.getElementById('opt-bal-shubham').innerText = data.user.walletBalance.toFixed(2);
+    if (data.success && data.user) {
+      document.getElementById('pass-student-name').innerText = data.user.fullName || data.user.full_name;
+      document.getElementById('pass-student-id').innerText = data.user.studentId || data.user.student_id || 'N/A';
+      document.getElementById('pass-rfid-uid').innerText = data.user.rfidUid || data.user.rfid_uid || 'Unassigned';
+      
+      const balEl = document.getElementById('opt-bal-shubham');
+      if (balEl) {
+        balEl.innerText = (data.user.walletBalance || data.user.wallet_balance || 0).toFixed(2);
+      }
+
+      const passBadge = document.getElementById('pass-badge');
+      const validUntilEl = document.getElementById('pass-valid-until');
+      const passTokenEl = document.getElementById('pass-token-display');
 
       if (data.activePass) {
-        document.getElementById('pass-valid-until').innerText = data.activePass.valid_until;
-        document.getElementById('pass-token-display').innerText = data.activePass.pass_token;
-        document.getElementById('pass-badge').innerText = 'ACTIVE PASS';
-        document.getElementById('pass-badge').style.background = '#10b981';
+        if (validUntilEl) validUntilEl.innerText = data.activePass.valid_until;
+        if (passTokenEl) passTokenEl.innerText = data.activePass.pass_token;
+        if (passBadge) {
+          passBadge.innerText = 'ACTIVE PASS';
+          passBadge.style.background = '#10b981';
+        }
       } else {
-        document.getElementById('pass-badge').innerText = 'EXPIRED';
-        document.getElementById('pass-badge').style.background = '#ef4444';
+        if (validUntilEl) validUntilEl.innerText = 'None (Expired/Unpaid)';
+        if (passTokenEl) passTokenEl.innerText = 'NO-ACTIVE-PASS';
+        if (passBadge) {
+          passBadge.innerText = 'EXPIRED / NO PASS';
+          passBadge.style.background = '#ef4444';
+        }
       }
     }
   } catch (err) {
@@ -57,13 +73,15 @@ async function loadStudentProfile() {
 
 async function processCollegeFeePayment() {
   const selectedFee = document.querySelector('input[name="feeOption"]:checked').value;
+  const userId = typeof getLoggedInUserId === 'function' ? getLoggedInUserId() : 3;
+  const headers = typeof getAuthHeaders === 'function' ? getAuthHeaders() : { 'Content-Type': 'application/json' };
 
   try {
     const res = await fetch('/api/college-fees/pay', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers,
       body: JSON.stringify({
-        userId: 3,
+        userId,
         feeOptionId: selectedFee,
         paymentGateway: currentSelectedGateway
       })

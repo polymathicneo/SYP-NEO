@@ -68,12 +68,15 @@ async function lockSelectedSeat() {
     return;
   }
 
+  const userId = typeof getLoggedInUserId === 'function' ? getLoggedInUserId() : 3;
+  const headers = typeof getAuthHeaders === 'function' ? getAuthHeaders() : { 'Content-Type': 'application/json' };
+
   try {
     const res = await fetch('/api/seats/lock', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers,
       body: JSON.stringify({
-        userId: 3,
+        userId,
         busId: 1,
         seatId: selectedSeat.seat_id,
         boardingStopId: 1,
@@ -103,6 +106,11 @@ async function lockSelectedSeat() {
 
 function openPaymentModal() {
   if (!activeHold) return;
+  const user = typeof getCurrentUser === 'function' ? getCurrentUser() : null;
+  const passengerNameEl = document.getElementById('modal-passenger-name');
+  if (passengerNameEl) {
+    passengerNameEl.innerText = user ? user.full_name : 'Passenger';
+  }
   document.getElementById('modal-seat-num').innerText = activeHold.seatNumber;
   document.getElementById('modal-fare').innerText = `Rs. ${activeHold.fare.toFixed(2)}`;
   document.getElementById('modal-ref').innerText = activeHold.bookingReference;
@@ -116,10 +124,12 @@ function closePaymentModal() {
 async function confirmTicketPayment() {
   if (!activeHold) return;
 
+  const headers = typeof getAuthHeaders === 'function' ? getAuthHeaders() : { 'Content-Type': 'application/json' };
+
   try {
     const res = await fetch('/api/seats/confirm', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers,
       body: JSON.stringify({
         bookingReference: activeHold.bookingReference,
         paymentMethod: 'STRIPE'

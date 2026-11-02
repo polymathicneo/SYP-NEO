@@ -24,6 +24,9 @@
     </div>
     
     <div class="header-actions">
+      <!-- User Authentication Status & Controls -->
+      <div id="header-auth-section" class="header-auth-section"></div>
+
       <!-- College Bus Fees Button -->
       <button class="btn-college-fee" onclick="openCollegeFeeModal()">
         🎓 Pay College Bus Fees & Passes
@@ -181,7 +184,7 @@
       <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 12px;">
         Simulates Stripe / Razorpay test mode payment intent confirmation:
       </p>
-      <div class="modal-row"><span>Passenger:</span> <strong>Shubham Sedai</strong></div>
+      <div class="modal-row"><span>Passenger:</span> <strong id="modal-passenger-name">Shubham Sedai</strong></div>
       <div class="modal-row"><span>Route:</span> <strong>ROUTE-101 (Terminal &rarr; Campus)</strong></div>
       <div class="modal-row"><span>Selected Seat:</span> <strong id="modal-seat-num">-</strong></div>
       <div class="modal-row"><span>Fare Amount:</span> <strong style="color:var(--accent-green);" id="modal-fare">Rs. 50.00</strong></div>
@@ -275,9 +278,97 @@
     </div>
   </div>
 
+  <!-- AUTHENTICATION (LOGIN & REGISTRATION) MODAL -->
+  <div class="modal-overlay" id="auth-modal">
+    <div class="modal-card auth-modal-card">
+      <div class="auth-header">
+        <div class="auth-tabs">
+          <button class="auth-tab-btn active" id="tab-btn-login" onclick="switchAuthTab('login')">🔑 Log In</button>
+          <button class="auth-tab-btn" id="tab-btn-register" onclick="switchAuthTab('register')">📝 Register</button>
+        </div>
+        <button class="auth-close-btn" onclick="closeAuthModal()" title="Close">&times;</button>
+      </div>
+
+      <div id="auth-message" class="auth-message"></div>
+
+      <!-- Quick Demo Account Fillers -->
+      <div class="demo-accounts-bar">
+        <span style="font-size: 0.72rem; color: var(--text-muted);">Quick Demo Login:</span>
+        <button type="button" class="btn-demo-pill" onclick="fillDemoAccount('student')">👨‍🎓 Student</button>
+        <button type="button" class="btn-demo-pill" onclick="fillDemoAccount('driver')">🚌 Driver</button>
+        <button type="button" class="btn-demo-pill" onclick="fillDemoAccount('admin')">🛡️ Admin</button>
+      </div>
+
+      <!-- 1. LOGIN FORM -->
+      <form id="auth-login-form" onsubmit="handleLoginSubmit(event)">
+        <div class="form-group">
+          <label for="login-email">Email Address</label>
+          <input type="email" id="login-email" class="form-input" placeholder="student@transit.edu" required autocomplete="username" />
+        </div>
+        <div class="form-group">
+          <label for="login-password">Password</label>
+          <input type="password" id="login-password" class="form-input" placeholder="••••••••" required autocomplete="current-password" />
+        </div>
+        <div class="modal-actions" style="margin-top: 16px;">
+          <button type="submit" class="btn-primary" id="btn-login-submit" style="width: 100%;">Log In</button>
+        </div>
+        <p class="auth-switch-prompt">
+          Don't have an account? <a href="#" onclick="switchAuthTab('register'); return false;">Register here</a>
+        </p>
+      </form>
+
+      <!-- 2. REGISTER FORM -->
+      <form id="auth-register-form" style="display: none;" onsubmit="handleRegisterSubmit(event)">
+        <div class="form-group">
+          <label for="reg-name">Full Name *</label>
+          <input type="text" id="reg-name" class="form-input" placeholder="e.g. Aarav Sharma" required />
+        </div>
+        <div class="form-row">
+          <div class="form-group" style="flex: 1;">
+            <label for="reg-email">Email *</label>
+            <input type="email" id="reg-email" class="form-input" placeholder="aarav@transit.edu" required autocomplete="email" />
+          </div>
+          <div class="form-group" style="flex: 1;">
+            <label for="reg-phone">Phone *</label>
+            <input type="tel" id="reg-phone" class="form-input" placeholder="+9779812345678" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="reg-password">Password (min 6 characters) *</label>
+          <input type="password" id="reg-password" class="form-input" placeholder="••••••••" required autocomplete="new-password" minlength="6" />
+        </div>
+        <div class="form-row">
+          <div class="form-group" style="flex: 1;">
+            <label for="reg-role">Role</label>
+            <select id="reg-role" class="form-input">
+              <option value="PASSENGER">Student / Passenger</option>
+              <option value="DRIVER">Driver</option>
+              <option value="ADMIN">Administrator</option>
+            </select>
+          </div>
+          <div class="form-group" style="flex: 1;">
+            <label for="reg-student-id">Student ID (Optional)</label>
+            <input type="text" id="reg-student-id" class="form-input" placeholder="e.g. NP05CP4A..." />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="reg-rfid-uid">RFID Card UID (Optional)</label>
+          <input type="text" id="reg-rfid-uid" class="form-input" placeholder="e.g. E2806894" />
+        </div>
+        <div class="modal-actions" style="margin-top: 16px;">
+          <button type="submit" class="btn-success" id="btn-register-submit" style="width: 100%;">Create Account</button>
+        </div>
+        <p class="auth-switch-prompt">
+          Already have an account? <a href="#" onclick="switchAuthTab('login'); return false;">Log In</a>
+        </p>
+      </form>
+    </div>
+  </div>
+
   <!-- ===== Application JavaScript (Modular) ===== -->
   <!-- socket.js MUST load first (defines logActivity + socket listeners) -->
   <script src="/js/socket.js"></script>
+  <script src="/js/auth.js"></script>
   <script src="/js/map.js"></script>
   <script src="/js/seats.js"></script>
   <script src="/js/rfid.js"></script>
@@ -285,8 +376,8 @@
 
   <!-- Initialize on page load -->
   <script>
+    initAuth();
     loadSeats();
-    loadStudentProfile();
     initDeviceLocation();
   </script>
 </body>

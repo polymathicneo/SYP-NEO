@@ -4,6 +4,7 @@
  */
 
 import express from 'express';
+import authRouter from './auth.js';
 import busesRouter from './buses.js';
 import seatsRouter from './seats.js';
 import telemetryRouter from './telemetry.js';
@@ -15,6 +16,7 @@ import usersRouter from './users.js';
 const router = express.Router();
 
 // API Routers
+router.use('/auth', authRouter);
 router.use('/buses', busesRouter);
 router.use('/seats', seatsRouter);
 router.use('/telemetry', telemetryRouter);

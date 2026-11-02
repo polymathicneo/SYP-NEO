@@ -6,6 +6,7 @@
 import express from 'express';
 import { getSeats, lockSeat, confirmSeat } from '../db/queries/seats.js';
 import { emitSeatStatus } from '../services/notificationService.js';
+import { optionalAuth } from '../middleware/auth.js';
 
 const router = express.Router();
 
@@ -23,8 +24,9 @@ router.get('/', async (req, res) => {
 });
 
 // POST /api/seats/lock - Atomic 10-minute hold reservation
-router.post('/lock', async (req, res) => {
+router.post('/lock', optionalAuth, async (req, res) => {
   const { userId, busId, seatId, boardingStopId, dropStopId, travelDate } = req.body;
+  const effectiveUserId = req.user ? req.user.id : userId || 3;
 
   if (!seatId) {
     return res.status(400).json({ success: false, message: 'seatId is required.' });
@@ -32,7 +34,7 @@ router.post('/lock', async (req, res) => {
 
   try {
     const result = await lockSeat({
-      userId,
+      userId: effectiveUserId,
       busId,
       seatId,
       boardingStopId,

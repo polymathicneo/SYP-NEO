@@ -7,8 +7,23 @@
 import express from 'express';
 import { getStudentProfile, payCollegeFee } from '../db/queries/collegeFees.js';
 import { emitCollegeFee } from '../services/notificationService.js';
+import { optionalAuth } from '../middleware/auth.js';
 
 const router = express.Router();
+
+// GET /api/college-fees/profile - Fetch profile for authenticated user (or fallback default)
+router.get('/profile', optionalAuth, async (req, res) => {
+  try {
+    const targetUserId = req.user ? req.user.id : 3;
+    const profile = await getStudentProfile(targetUserId);
+    if (!profile) {
+      return res.status(404).json({ success: false, message: 'Student user not found.' });
+    }
+    return res.json({ success: true, ...profile });
+  } catch (err) {
+    return res.status(500).json({ success: false, error: err.message });
+  }
+});
 
 // GET /api/college-fees/profile/:userId - Fetch student profile, active pass & fee options
 router.get('/profile/:userId', async (req, res) => {
@@ -24,12 +39,13 @@ router.get('/profile/:userId', async (req, res) => {
 });
 
 // POST /api/college-fees/pay - Process semester fee or wallet top-up (eSewa / Khalti / Stripe / Razorpay)
-router.post('/pay', async (req, res) => {
+router.post('/pay', optionalAuth, async (req, res) => {
   const { userId, feeOptionId, paymentGateway, customAmount } = req.body;
+  const effectiveUserId = req.user ? req.user.id : userId || 3;
 
   try {
     const result = await payCollegeFee({
-      userId,
+      userId: effectiveUserId,
       feeOptionId,
       paymentGateway,
       customAmount,
