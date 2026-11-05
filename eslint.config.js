@@ -4,7 +4,7 @@ export default [
     ignores: ['node_modules/', 'public/**/*.js', 'prototype/**', 'firmware/**', 'scripts/**', 'tests/**', '*.config.js'],
   },
   {
-    files: ['src/**/*.js', 'server.js'],
+    files: ['sources/**/*.js', 'server.js'],
     languageOptions: {
       ecmaVersion: 2022,
       sourceType: 'module',

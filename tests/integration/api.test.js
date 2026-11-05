@@ -1,11 +1,10 @@
 /**
  * Automated System Test Suite
  * Project: Integrated Bus Tracking, Digital Fare Payment, and Seat Reservation System
- * Student: Shubham Sedai (ID: 25028947)
  */
 
 import request from 'supertest';
-import app from '../../src/app.js';
+import app from '../../sources/app.js';
 
 describe('Smart Transit System API Test Suite', () => {
   let authToken = '';

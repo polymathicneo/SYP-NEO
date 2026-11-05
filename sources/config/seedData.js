@@ -1,7 +1,6 @@
 /**
  * Seed data representing the initial database state
  * Project: Smart Bus Transit & College Fee System
- * Student: Shubham Sedai (ID: 25028947)
  */
 
 export const seedData = {

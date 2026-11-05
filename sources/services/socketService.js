@@ -1,7 +1,6 @@
 /**
  * Socket.IO Real-Time Messaging Service
  * Project: Smart Bus Transit & College Fee System
- * Student: Shubham Sedai (ID: 25028947)
  */
 
 let ioInstance = null;

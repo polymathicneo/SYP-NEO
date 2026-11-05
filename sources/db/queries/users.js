@@ -29,7 +29,9 @@ export async function getUserByEmail(email) {
     return rows[0] || null;
   }
   const u = memoryStore.users.find(user => user.email.toLowerCase() === email.toLowerCase());
-  if (!u) return null;
+  if (!u) {
+    return null;
+  }
   return {
     id: u.id,
     full_name: u.full_name,
@@ -67,7 +69,9 @@ export async function getUserByPhone(phone) {
     return rows[0] || null;
   }
   const u = memoryStore.users.find(user => user.phone === phone);
-  if (!u) return null;
+  if (!u) {
+    return null;
+  }
   return {
     id: u.id,
     full_name: u.full_name,
@@ -94,7 +98,9 @@ export async function getUserById(userId) {
     return rows[0] || null;
   }
   const user = findUserById(idNum);
-  if (!user) return null;
+  if (!user) {
+    return null;
+  }
   return {
     id: user.id,
     full_name: user.full_name,

@@ -1,7 +1,6 @@
 /**
  * ============================================================================
  * Integrated Smart Bus Transit System - Server Entry Point
- * Student: Shubham Sedai | University ID: 25028947
  * Tech Stack: Node.js (Express), Socket.IO, MySQL2 (with fallback), Leaflet.js
  * ============================================================================
  */
@@ -9,9 +8,9 @@
 import 'dotenv/config';
 import http from 'http';
 import { Server } from 'socket.io';
-import app from './src/app.js';
-import { initDatabase, getDbMode } from './src/db/connection.js';
-import { initSocket } from './src/services/socketService.js';
+import app from './sources/app.js';
+import { initDatabase, getDbMode } from './sources/db/connection.js';
+import { initSocket } from './sources/services/socketService.js';
 
 const PORT = process.env.PORT || 5000;
 const server = http.createServer(app);

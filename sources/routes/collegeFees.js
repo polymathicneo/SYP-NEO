@@ -1,7 +1,6 @@
 /**
  * College Bus Fees & Student Transit Passes Routes
  * Project: Smart Bus Transit & College Fee System
- * Student: Shubham Sedai (ID: 25028947)
  */
 
 import express from 'express';

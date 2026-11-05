@@ -2,7 +2,7 @@
  * ============================================================================
  * ESP32 BUS TRACKING & TELEMETRY FIRMWARE
  * Project: Integrated Smart Bus Transit System
- * Author: Shubham Sedai (ID: 25028947) | SYP 2026
+ * Project: SYP 2026
  * Hardware: ESP32 DevKit + NEO-6M GPS (UART2) + SIM800L GSM (UART1) + RC522 (SPI)
  * ============================================================================
  * 
@@ -151,4 +151,3 @@ void loop() {
     delay(1000); // Prevent duplicate rapid taps
   }
 }
-

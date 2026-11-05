@@ -1,0 +1,339 @@
+<mxfile host="app.diagrams.net" agent="Antigravity">
+  <diagram id="syp_transit_erd" name="Transit System ERD">
+    <mxGraphModel dx="3100" dy="601" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1400" background="#f8fafc" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title_banner" parent="1" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=18;fontStyle=1;fontFamily=Segoe UI,Helvetica;labelBackgroundColor=none;" value="BUS TRANSIT SYSTEM - ENTITY RELATIONSHIP DIAGRAM (ERD)" vertex="1">
+          <mxGeometry height="25" width="800" x="340" y="15" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle_banner" parent="1" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=12;fontFamily=Segoe UI,Helvetica;labelBackgroundColor=none;" value="Academic Semester Project (SYP) | Real-time Tracking, Automated Fare Collection &amp; Seat Reservation" vertex="1">
+          <mxGeometry height="20" width="800" x="340" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="entity_users" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=34;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=0;fontSize=13;fontFamily=Segoe UI,Helvetica,Arial;rounded=1;shadow=1;labelBackgroundColor=none;" value="USERS" vertex="1">
+          <mxGeometry height="294" width="320" x="80" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="col_users_id" parent="entity_users" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=0;fontSize=11;fontFamily=Consolas,monospace,Segoe UI;fontStyle=1;labelBackgroundColor=none;" value="[PK] id : INT UNSIGNED" vertex="1">
+          <mxGeometry height="26" width="320" y="34" as="geometry" />
+        </mxCell>
+        <mxCell id="col_users_full_name" parent="entity_users" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=0;fontSize=11;fontFamily=Consolas,monospace,Segoe UI;fontStyle=0;labelBackgroundColor=none;" value="     full_name : VARCHAR(100)" vertex="1">
+          <mxGeometry height="26" width="320" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="col_users_email" parent="entity_users" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=0;fontSize=11;fontFamily=Consolas,monospace,Segoe UI;fontStyle=0;labelBackgroundColor=none;" value="[UQ] email : VARCHAR(150)" vertex="1">
+          <mxGeometry height="26" width="320" y="86" as="geometry" />
+        </mxCell>
+        <mxCell id="col_users_phone" parent="entity_users" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=0;fontSize=11;fontFamily=Consolas,monospace,Segoe UI;fontStyle=0;labelBackgroundColor=none;" value="[UQ] phone : VARCHAR(20)" vertex="1">
+          <mxGeometry height="26" width="320" y="112" as="geometry" />
+        </mxCell>
+        <mxCell id="col_users_password_hash" parent="entity_users" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=0;fontSize=11;fontFamily=Consolas,monospace,Segoe UI;fontStyle=0;labelBackgroundColor=none;" value="     password_hash : VARCHAR(255)" vertex="1">
+          <mxGeometry height="26" width="320" y="138" as="geometry" />
+        </mxCell>
+        <mxCell id="col_users_role" parent="entity_users" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=0;fontSize=11;fontFamily=Consolas,monospace,Segoe UI;fontStyle=0;labelBackgroundColor=none;" value="     role : ENUM(PASSENGER, DRIVER, ADMIN)" vertex="1">
+          <mxGeometry height="26" width="320" y="164" as="geometry" />
+        </mxCell>
+        <mxCell id="col_users_rfid_uid" parent="entity_users" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=0;fontSize=11;fontFamily=Consolas,monospace,Segoe UI;fontStyle=0;labelBackgroundColor=none;" value="[UQ] rfid_uid : VARCHAR(50)" vertex="1">
+          <mxGeometry height="26" width="320" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="col_users_wallet_balance" parent="entity_users" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=0;fontSize=11;fontFamily=Consolas,monospace,Segoe UI;fontStyle=0;labelBackgroundColor=none;" value="     wallet_balance : DECIMAL(10,2)" vertex="1">
+          <mxGeometry height="26" width="320" y="216" as="geometry" />
+        </mxCell>
+        <mxCell id="col_users_created_at" parent="entity_users" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=0;fontSize=11;fontFamily=Consolas,monospace,Segoe UI;fontStyle=0;labelBackgroundColor=none;" value="     created_at : TIMESTAMP" vertex="1">
+          <mxGeometry height="26" width="320" y="242" as="geometry" />
+        </mxCell>
+        <mxCell id="col_users_updated_at" parent="entity_users" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=0;fontSize=11;fontFamily=Consolas,monospace,Segoe UI;fontStyle=0;labelBackgroundColor=none;" value="     updated_at : TIMESTAMP" vertex="1">
+          <mxGeometry height="26" width="320" y="268" as="geometry" />
+        </mxCell>
+        <mxCell id="entity_college_bus_passes" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=34;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=0;fontSize=13;fontFamily=Segoe UI,Helvetica,Arial;rounded=1;shadow=1;labelBackgroundColor=none;" value="COLLEGE_BUS_PASSES" vertex="1">
+          <mxGeometry height="320" width="320" x="80" y="470" as="geometry" />
+        </mxCell>
+        <mxCell id="col_college_bus_passes_id" parent="entity_college_bus_passes" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=0;fontSize=11;fontFamily=Consolas,monospace,Segoe UI;fontStyle=1;labelBackgroundColor=none;" value="[PK] id : INT UNSIGNED" vertex="1">
+          <mxGeometry height="26" width="320" y="34" as="geometry" />
+        </mxCell>
+        <mxCell id="col_college_bus_passes_user_id" parent="entity_college_bus_passes" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=0;fontSize=11;fontFamily=Consolas,monospace,Segoe UI;fontStyle=1;labelBackgroundColor=none;" value="[FK] user_id : INT UNSIGNED" vertex="1">
+          <mxGeometry height="26" width="320" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="col_college_bus_passes_student_id" parent="entity_college_bus_passes" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=0;fontSize=11;fontFamily=Consolas,monospace,Segoe UI;fontStyle=0;labelBackgroundColor=none;" value="     student_id : VARCHAR(50)" vertex="1">
+          <mxGeometry height="26" width="320" y="86" as="geometry" />
+        </mxCell>
+        <mxCell id="col_college_bus_passes_route_id" parent="entity_college_bus_passes" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=0;fontSize=11;fontFamily=Consolas,monospace,Segoe UI;fontStyle=1;labelBackgroundColor=none;" value="[FK] route_id : INT UNSIGNED" vertex="1">
+          <mxGeometry height="26" width="320" y="112" as="geometry" />
+        </mxCell>
+        <mxCell id="col_college_bus_passes_pass_type" parent="entity_college_bus_passes" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=0;fontSize=11;fontFamily=Consolas,monospace,Segoe UI;fontStyle=0;labelBackgroundColor=none;" value="     pass_type : ENUM(MONTHLY, SEMESTER, ANNUAL)" vertex="1">
+          <mxGeometry height="26" width="320" y="138" as="geometry" />
+        </mxCell>
+        <mxCell id="col_college_bus_passes_valid_from" parent="entity_college_bus_passes" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=0;fontSize=11;fontFamily=Consolas,monospace,Segoe UI;fontStyle=0;labelBackgroundColor=none;" value="     valid_from : DATE" vertex="1">
+          <mxGeometry height="26" width="320" y="164" as="geometry" />
+        </mxCell>
+        <mxCell id="col_college_bus_passes_valid_until" parent="entity_college_bus_passes" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=0;fontSize=11;fontFamily=Consolas,monospace,Segoe UI;fontStyle=0;labelBackgroundColor=none;" value="     valid_until : DATE" vertex="1">
+          <mxGeometry height="26" width="320" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="col_college_bus_passes_amount_paid" parent="entity_college_bus_passes" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=0;fontSize=11;fontFamily=Consolas,monospace,Segoe UI;fontStyle=0;labelBackgroundColor=none;" value="     amount_paid : DECIMAL(10,2)" vertex="1">
+          <mxGeometry height="26" width="320" y="216" as="geometry" />
+        </mxCell>
+        <mxCell id="col_college_bus_passes_pass_token" parent="entity_college_bus_passes" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=0;fontSize=11;fontFamily=Consolas,monospace,Segoe UI;fontStyle=0;labelBackgroundColor=none;" value="[UQ] pass_token : VARCHAR(64)" vertex="1">
+          <mxGeometry height="26" width="320" y="242" as="geometry" />
+        </mxCell>
+        <mxCell id="col_college_bus_passes_status" parent="entity_college_bus_passes" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=0;fontSize=11;fontFamily=Consolas,monospace,Segoe UI;fontStyle=0;labelBackgroundColor=none;" value="     status : ENUM(ACTIVE, EXPIRED, SUSPENDED)" vertex="1">
+          <mxGeometry height="26" width="320" y="268" as="geometry" />
+        </mxCell>
+        <mxCell id="col_college_bus_passes_created_at" parent="entity_college_bus_passes" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=0;fontSize=11;fontFamily=Consolas,monospace,Segoe UI;fontStyle=0;labelBackgroundColor=none;" value="     created_at : TIMESTAMP" vertex="1">
+          <mxGeometry height="26" width="320" y="294" as="geometry" />
+        </mxCell>
+        <mxCell id="entity_transactions" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=34;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=0;fontSize=13;fontFamily=Segoe UI,Helvetica,Arial;rounded=1;shadow=1;labelBackgroundColor=none;" value="TRANSACTIONS" vertex="1">
+          <mxGeometry height="346" width="320" x="80" y="870" as="geometry" />
+        </mxCell>
+        <mxCell id="col_transactions_id" parent="entity_transactions" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=0;fontSize=11;fontFamily=Consolas,monospace,Segoe UI;fontStyle=1;labelBackgroundColor=none;" value="[PK] id : INT UNSIGNED" vertex="1">
+          <mxGeometry height="26" width="320" y="34" as="geometry" />
+        </mxCell>
+        <mxCell id="col_transactions_transaction_reference" parent="entity_transactions" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=0;fontSize=11;fontFamily=Consolas,monospace,Segoe UI;fontStyle=0;labelBackgroundColor=none;" value="[UQ] transaction_reference : VARCHAR(64)" vertex="1">
+          <mxGeometry height="26" width="320" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="col_transactions_user_id" parent="entity_transactions" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=0;fontSize=11;fontFamily=Consolas,monospace,Segoe UI;fontStyle=1;labelBackgroundColor=none;" value="[FK] user_id : INT UNSIGNED" vertex="1">
+          <mxGeometry height="26" width="320" y="86" as="geometry" />
+        </mxCell>
+        <mxCell id="col_transactions_booking_id" parent="entity_transactions" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=0;fontSize=11;fontFamily=Consolas,monospace,Segoe UI;fontStyle=1;labelBackgroundColor=none;" value="[FK] booking_id : INT UNSIGNED" vertex="1">
+          <mxGeometry height="26" width="320" y="112" as="geometry" />
+        </mxCell>
+        <mxCell id="col_transactions_transaction_type" parent="entity_transactions" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=0;fontSize=11;fontFamily=Consolas,monospace,Segoe UI;fontStyle=0;labelBackgroundColor=none;" value="     transaction_type : ENUM(TICKET, RFID, TOPUP...)" vertex="1">
+          <mxGeometry height="26" width="320" y="138" as="geometry" />
+        </mxCell>
+        <mxCell id="col_transactions_payment_method" parent="entity_transactions" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=0;fontSize=11;fontFamily=Consolas,monospace,Segoe UI;fontStyle=0;labelBackgroundColor=none;" value="     payment_method : ENUM(ONLINE, RFID, CASH)" vertex="1">
+          <mxGeometry height="26" width="320" y="164" as="geometry" />
+        </mxCell>
+        <mxCell id="col_transactions_gateway_provider" parent="entity_transactions" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=0;fontSize=11;fontFamily=Consolas,monospace,Segoe UI;fontStyle=0;labelBackgroundColor=none;" value="     gateway_provider : ENUM(STRIPE, ESEWA, KHALTI..)" vertex="1">
+          <mxGeometry height="26" width="320" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="col_transactions_gateway_transaction_id" parent="entity_transactions" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=0;fontSize=11;fontFamily=Consolas,monospace,Segoe UI;fontStyle=0;labelBackgroundColor=none;" value="     gateway_transaction_id : VARCHAR(100)" vertex="1">
+          <mxGeometry height="26" width="320" y="216" as="geometry" />
+        </mxCell>
+        <mxCell id="col_transactions_amount" parent="entity_transactions" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=0;fontSize=11;fontFamily=Consolas,monospace,Segoe UI;fontStyle=0;labelBackgroundColor=none;" value="     amount : DECIMAL(10,2)" vertex="1">
+          <mxGeometry height="26" width="320" y="242" as="geometry" />
+        </mxCell>
+        <mxCell id="col_transactions_status" parent="entity_transactions" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=0;fontSize=11;fontFamily=Consolas,monospace,Segoe UI;fontStyle=0;labelBackgroundColor=none;" value="     status : ENUM(PENDING, SUCCESS, FAILED)" vertex="1">
+          <mxGeometry height="26" width="320" y="268" as="geometry" />
+        </mxCell>
+        <mxCell id="col_transactions_remarks" parent="entity_transactions" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=0;fontSize=11;fontFamily=Consolas,monospace,Segoe UI;fontStyle=0;labelBackgroundColor=none;" value="     remarks : VARCHAR(255)" vertex="1">
+          <mxGeometry height="26" width="320" y="294" as="geometry" />
+        </mxCell>
+        <mxCell id="col_transactions_created_at" parent="entity_transactions" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=0;fontSize=11;fontFamily=Consolas,monospace,Segoe UI;fontStyle=0;labelBackgroundColor=none;" value="     created_at : TIMESTAMP" vertex="1">
+          <mxGeometry height="26" width="320" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="entity_buses" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=34;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=0;fontSize=13;fontFamily=Segoe UI,Helvetica,Arial;rounded=1;shadow=1;labelBackgroundColor=none;" value="BUSES" vertex="1">
+          <mxGeometry height="372" width="320" x="580" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="col_buses_id" parent="entity_buses" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=0;fontSize=11;fontFamily=Consolas,monospace,Segoe UI;fontStyle=1;labelBackgroundColor=none;" value="[PK] id : INT UNSIGNED" vertex="1">
+          <mxGeometry height="26" width="320" y="34" as="geometry" />
+        </mxCell>
+        <mxCell id="col_buses_bus_number" parent="entity_buses" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=0;fontSize=11;fontFamily=Consolas,monospace,Segoe UI;fontStyle=0;labelBackgroundColor=none;" value="[UQ] bus_number : VARCHAR(50)" vertex="1">
+          <mxGeometry height="26" width="320" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="col_buses_license_plate" parent="entity_buses" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=0;fontSize=11;fontFamily=Consolas,monospace,Segoe UI;fontStyle=0;labelBackgroundColor=none;" value="[UQ] license_plate : VARCHAR(30)" vertex="1">
+          <mxGeometry height="26" width="320" y="86" as="geometry" />
+        </mxCell>
+        <mxCell id="col_buses_route_id" parent="entity_buses" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=0;fontSize=11;fontFamily=Consolas,monospace,Segoe UI;fontStyle=1;labelBackgroundColor=none;" value="[FK] route_id : INT UNSIGNED" vertex="1">
+          <mxGeometry height="26" width="320" y="112" as="geometry" />
+        </mxCell>
+        <mxCell id="col_buses_device_imei" parent="entity_buses" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=0;fontSize=11;fontFamily=Consolas,monospace,Segoe UI;fontStyle=0;labelBackgroundColor=none;" value="[UQ] device_imei : VARCHAR(30)" vertex="1">
+          <mxGeometry height="26" width="320" y="138" as="geometry" />
+        </mxCell>
+        <mxCell id="col_buses_total_seats" parent="entity_buses" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=0;fontSize=11;fontFamily=Consolas,monospace,Segoe UI;fontStyle=0;labelBackgroundColor=none;" value="     total_seats : INT UNSIGNED" vertex="1">
+          <mxGeometry height="26" width="320" y="164" as="geometry" />
+        </mxCell>
+        <mxCell id="col_buses_current_latitude" parent="entity_buses" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=0;fontSize=11;fontFamily=Consolas,monospace,Segoe UI;fontStyle=0;labelBackgroundColor=none;" value="     current_latitude : DECIMAL(10,7)" vertex="1">
+          <mxGeometry height="26" width="320" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="col_buses_current_longitude" parent="entity_buses" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=0;fontSize=11;fontFamily=Consolas,monospace,Segoe UI;fontStyle=0;labelBackgroundColor=none;" value="     current_longitude : DECIMAL(10,7)" vertex="1">
+          <mxGeometry height="26" width="320" y="216" as="geometry" />
+        </mxCell>
+        <mxCell id="col_buses_speed_kmh" parent="entity_buses" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=0;fontSize=11;fontFamily=Consolas,monospace,Segoe UI;fontStyle=0;labelBackgroundColor=none;" value="     speed_kmh : DECIMAL(5,2)" vertex="1">
+          <mxGeometry height="26" width="320" y="242" as="geometry" />
+        </mxCell>
+        <mxCell id="col_buses_is_active" parent="entity_buses" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=0;fontSize=11;fontFamily=Consolas,monospace,Segoe UI;fontStyle=0;labelBackgroundColor=none;" value="     is_active : BOOLEAN" vertex="1">
+          <mxGeometry height="26" width="320" y="268" as="geometry" />
+        </mxCell>
+        <mxCell id="col_buses_last_telemetry_at" parent="entity_buses" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=0;fontSize=11;fontFamily=Consolas,monospace,Segoe UI;fontStyle=0;labelBackgroundColor=none;" value="     last_telemetry_at : TIMESTAMP" vertex="1">
+          <mxGeometry height="26" width="320" y="294" as="geometry" />
+        </mxCell>
+        <mxCell id="col_buses_created_at" parent="entity_buses" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=0;fontSize=11;fontFamily=Consolas,monospace,Segoe UI;fontStyle=0;labelBackgroundColor=none;" value="     created_at : TIMESTAMP" vertex="1">
+          <mxGeometry height="26" width="320" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="col_buses_updated_at" parent="entity_buses" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=0;fontSize=11;fontFamily=Consolas,monospace,Segoe UI;fontStyle=0;labelBackgroundColor=none;" value="     updated_at : TIMESTAMP" vertex="1">
+          <mxGeometry height="26" width="320" y="346" as="geometry" />
+        </mxCell>
+        <mxCell id="entity_seats" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=34;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=0;fontSize=13;fontFamily=Segoe UI,Helvetica,Arial;rounded=1;shadow=1;labelBackgroundColor=none;" value="SEATS" vertex="1">
+          <mxGeometry height="164" width="320" x="580" y="540" as="geometry" />
+        </mxCell>
+        <mxCell id="col_seats_id" parent="entity_seats" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=0;fontSize=11;fontFamily=Consolas,monospace,Segoe UI;fontStyle=1;labelBackgroundColor=none;" value="[PK] id : INT UNSIGNED" vertex="1">
+          <mxGeometry height="26" width="320" y="34" as="geometry" />
+        </mxCell>
+        <mxCell id="col_seats_bus_id" parent="entity_seats" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=0;fontSize=11;fontFamily=Consolas,monospace,Segoe UI;fontStyle=1;labelBackgroundColor=none;" value="[FK] bus_id : INT UNSIGNED" vertex="1">
+          <mxGeometry height="26" width="320" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="col_seats_seat_number" parent="entity_seats" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=0;fontSize=11;fontFamily=Consolas,monospace,Segoe UI;fontStyle=0;labelBackgroundColor=none;" value="     seat_number : VARCHAR(10)" vertex="1">
+          <mxGeometry height="26" width="320" y="86" as="geometry" />
+        </mxCell>
+        <mxCell id="col_seats_seat_type" parent="entity_seats" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=0;fontSize=11;fontFamily=Consolas,monospace,Segoe UI;fontStyle=0;labelBackgroundColor=none;" value="     seat_type : ENUM(WINDOW, AISLE)" vertex="1">
+          <mxGeometry height="26" width="320" y="112" as="geometry" />
+        </mxCell>
+        <mxCell id="col_seats_is_operational" parent="entity_seats" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=0;fontSize=11;fontFamily=Consolas,monospace,Segoe UI;fontStyle=0;labelBackgroundColor=none;" value="     is_operational : BOOLEAN" vertex="1">
+          <mxGeometry height="26" width="320" y="138" as="geometry" />
+        </mxCell>
+        <mxCell id="entity_bookings" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=34;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=0;fontSize=13;fontFamily=Segoe UI,Helvetica,Arial;rounded=1;shadow=1;labelBackgroundColor=none;" value="BOOKINGS" vertex="1">
+          <mxGeometry height="372" width="320" x="580" y="840" as="geometry" />
+        </mxCell>
+        <mxCell id="col_bookings_id" parent="entity_bookings" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=0;fontSize=11;fontFamily=Consolas,monospace,Segoe UI;fontStyle=1;labelBackgroundColor=none;" value="[PK] id : INT UNSIGNED" vertex="1">
+          <mxGeometry height="26" width="320" y="34" as="geometry" />
+        </mxCell>
+        <mxCell id="col_bookings_booking_reference" parent="entity_bookings" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=0;fontSize=11;fontFamily=Consolas,monospace,Segoe UI;fontStyle=0;labelBackgroundColor=none;" value="[UQ] booking_reference : VARCHAR(36)" vertex="1">
+          <mxGeometry height="26" width="320" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="col_bookings_user_id" parent="entity_bookings" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=0;fontSize=11;fontFamily=Consolas,monospace,Segoe UI;fontStyle=1;labelBackgroundColor=none;" value="[FK] user_id : INT UNSIGNED" vertex="1">
+          <mxGeometry height="26" width="320" y="86" as="geometry" />
+        </mxCell>
+        <mxCell id="col_bookings_bus_id" parent="entity_bookings" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=0;fontSize=11;fontFamily=Consolas,monospace,Segoe UI;fontStyle=1;labelBackgroundColor=none;" value="[FK] bus_id : INT UNSIGNED" vertex="1">
+          <mxGeometry height="26" width="320" y="112" as="geometry" />
+        </mxCell>
+        <mxCell id="col_bookings_seat_id" parent="entity_bookings" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=0;fontSize=11;fontFamily=Consolas,monospace,Segoe UI;fontStyle=1;labelBackgroundColor=none;" value="[FK] seat_id : INT UNSIGNED" vertex="1">
+          <mxGeometry height="26" width="320" y="138" as="geometry" />
+        </mxCell>
+        <mxCell id="col_bookings_boarding_stop_id" parent="entity_bookings" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=0;fontSize=11;fontFamily=Consolas,monospace,Segoe UI;fontStyle=1;labelBackgroundColor=none;" value="[FK] boarding_stop_id : INT UNSIGNED" vertex="1">
+          <mxGeometry height="26" width="320" y="164" as="geometry" />
+        </mxCell>
+        <mxCell id="col_bookings_drop_stop_id" parent="entity_bookings" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=0;fontSize=11;fontFamily=Consolas,monospace,Segoe UI;fontStyle=1;labelBackgroundColor=none;" value="[FK] drop_stop_id : INT UNSIGNED" vertex="1">
+          <mxGeometry height="26" width="320" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="col_bookings_travel_date" parent="entity_bookings" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=0;fontSize=11;fontFamily=Consolas,monospace,Segoe UI;fontStyle=0;labelBackgroundColor=none;" value="     travel_date : DATE" vertex="1">
+          <mxGeometry height="26" width="320" y="216" as="geometry" />
+        </mxCell>
+        <mxCell id="col_bookings_fare_amount" parent="entity_bookings" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=0;fontSize=11;fontFamily=Consolas,monospace,Segoe UI;fontStyle=0;labelBackgroundColor=none;" value="     fare_amount : DECIMAL(10,2)" vertex="1">
+          <mxGeometry height="26" width="320" y="242" as="geometry" />
+        </mxCell>
+        <mxCell id="col_bookings_status" parent="entity_bookings" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=0;fontSize=11;fontFamily=Consolas,monospace,Segoe UI;fontStyle=0;labelBackgroundColor=none;" value="     status : ENUM(LOCKED, CONFIRMED, ...)" vertex="1">
+          <mxGeometry height="26" width="320" y="268" as="geometry" />
+        </mxCell>
+        <mxCell id="col_bookings_locked_until" parent="entity_bookings" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=0;fontSize=11;fontFamily=Consolas,monospace,Segoe UI;fontStyle=0;labelBackgroundColor=none;" value="     locked_until : DATETIME" vertex="1">
+          <mxGeometry height="26" width="320" y="294" as="geometry" />
+        </mxCell>
+        <mxCell id="col_bookings_created_at" parent="entity_bookings" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=0;fontSize=11;fontFamily=Consolas,monospace,Segoe UI;fontStyle=0;labelBackgroundColor=none;" value="     created_at : TIMESTAMP" vertex="1">
+          <mxGeometry height="26" width="320" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="col_bookings_updated_at" parent="entity_bookings" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=0;fontSize=11;fontFamily=Consolas,monospace,Segoe UI;fontStyle=0;labelBackgroundColor=none;" value="     updated_at : TIMESTAMP" vertex="1">
+          <mxGeometry height="26" width="320" y="346" as="geometry" />
+        </mxCell>
+        <mxCell id="entity_routes" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=34;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=0;fontSize=13;fontFamily=Segoe UI,Helvetica,Arial;rounded=1;shadow=1;labelBackgroundColor=none;" value="ROUTES" vertex="1">
+          <mxGeometry height="242" width="320" x="1080" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="col_routes_id" parent="entity_routes" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=0;fontSize=11;fontFamily=Consolas,monospace,Segoe UI;fontStyle=1;labelBackgroundColor=none;" value="[PK] id : INT UNSIGNED" vertex="1">
+          <mxGeometry height="26" width="320" y="34" as="geometry" />
+        </mxCell>
+        <mxCell id="col_routes_route_number" parent="entity_routes" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=0;fontSize=11;fontFamily=Consolas,monospace,Segoe UI;fontStyle=0;labelBackgroundColor=none;" value="[UQ] route_number : VARCHAR(50)" vertex="1">
+          <mxGeometry height="26" width="320" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="col_routes_origin" parent="entity_routes" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=0;fontSize=11;fontFamily=Consolas,monospace,Segoe UI;fontStyle=0;labelBackgroundColor=none;" value="     origin : VARCHAR(100)" vertex="1">
+          <mxGeometry height="26" width="320" y="86" as="geometry" />
+        </mxCell>
+        <mxCell id="col_routes_destination" parent="entity_routes" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=0;fontSize=11;fontFamily=Consolas,monospace,Segoe UI;fontStyle=0;labelBackgroundColor=none;" value="     destination : VARCHAR(100)" vertex="1">
+          <mxGeometry height="26" width="320" y="112" as="geometry" />
+        </mxCell>
+        <mxCell id="col_routes_total_distance_km" parent="entity_routes" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=0;fontSize=11;fontFamily=Consolas,monospace,Segoe UI;fontStyle=0;labelBackgroundColor=none;" value="     total_distance_km : DECIMAL(6,2)" vertex="1">
+          <mxGeometry height="26" width="320" y="138" as="geometry" />
+        </mxCell>
+        <mxCell id="col_routes_base_fare" parent="entity_routes" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=0;fontSize=11;fontFamily=Consolas,monospace,Segoe UI;fontStyle=0;labelBackgroundColor=none;" value="     base_fare : DECIMAL(10,2)" vertex="1">
+          <mxGeometry height="26" width="320" y="164" as="geometry" />
+        </mxCell>
+        <mxCell id="col_routes_is_active" parent="entity_routes" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=0;fontSize=11;fontFamily=Consolas,monospace,Segoe UI;fontStyle=0;labelBackgroundColor=none;" value="     is_active : BOOLEAN" vertex="1">
+          <mxGeometry height="26" width="320" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="col_routes_created_at" parent="entity_routes" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=0;fontSize=11;fontFamily=Consolas,monospace,Segoe UI;fontStyle=0;labelBackgroundColor=none;" value="     created_at : TIMESTAMP" vertex="1">
+          <mxGeometry height="26" width="320" y="216" as="geometry" />
+        </mxCell>
+        <mxCell id="entity_bus_stops" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=34;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=0;fontSize=13;fontFamily=Segoe UI,Helvetica,Arial;rounded=1;shadow=1;labelBackgroundColor=none;" value="BUS_STOPS" vertex="1">
+          <mxGeometry height="242" width="320" x="1080" y="460" as="geometry" />
+        </mxCell>
+        <mxCell id="col_bus_stops_id" parent="entity_bus_stops" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=0;fontSize=11;fontFamily=Consolas,monospace,Segoe UI;fontStyle=1;labelBackgroundColor=none;" value="[PK] id : INT UNSIGNED" vertex="1">
+          <mxGeometry height="26" width="320" y="34" as="geometry" />
+        </mxCell>
+        <mxCell id="col_bus_stops_route_id" parent="entity_bus_stops" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=0;fontSize=11;fontFamily=Consolas,monospace,Segoe UI;fontStyle=1;labelBackgroundColor=none;" value="[FK] route_id : INT UNSIGNED" vertex="1">
+          <mxGeometry height="26" width="320" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="col_bus_stops_stop_name" parent="entity_bus_stops" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=0;fontSize=11;fontFamily=Consolas,monospace,Segoe UI;fontStyle=0;labelBackgroundColor=none;" value="     stop_name : VARCHAR(100)" vertex="1">
+          <mxGeometry height="26" width="320" y="86" as="geometry" />
+        </mxCell>
+        <mxCell id="col_bus_stops_sequence_order" parent="entity_bus_stops" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=0;fontSize=11;fontFamily=Consolas,monospace,Segoe UI;fontStyle=0;labelBackgroundColor=none;" value="     sequence_order : INT UNSIGNED" vertex="1">
+          <mxGeometry height="26" width="320" y="112" as="geometry" />
+        </mxCell>
+        <mxCell id="col_bus_stops_latitude" parent="entity_bus_stops" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=0;fontSize=11;fontFamily=Consolas,monospace,Segoe UI;fontStyle=0;labelBackgroundColor=none;" value="     latitude : DECIMAL(10,7)" vertex="1">
+          <mxGeometry height="26" width="320" y="138" as="geometry" />
+        </mxCell>
+        <mxCell id="col_bus_stops_longitude" parent="entity_bus_stops" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=0;fontSize=11;fontFamily=Consolas,monospace,Segoe UI;fontStyle=0;labelBackgroundColor=none;" value="     longitude : DECIMAL(10,7)" vertex="1">
+          <mxGeometry height="26" width="320" y="164" as="geometry" />
+        </mxCell>
+        <mxCell id="col_bus_stops_fare_from_origin" parent="entity_bus_stops" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=0;fontSize=11;fontFamily=Consolas,monospace,Segoe UI;fontStyle=0;labelBackgroundColor=none;" value="     fare_from_origin : DECIMAL(10,2)" vertex="1">
+          <mxGeometry height="26" width="320" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="col_bus_stops_created_at" parent="entity_bus_stops" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=0;fontSize=11;fontFamily=Consolas,monospace,Segoe UI;fontStyle=0;labelBackgroundColor=none;" value="     created_at : TIMESTAMP" vertex="1">
+          <mxGeometry height="26" width="320" y="216" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_routes_bus_stops_0" edge="1" parent="1" source="entity_routes" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=0;fontSize=10;fontFamily=Segoe UI,Arial;fontColor=default;strokeWidth=2;endArrow=ERmany;startArrow=ERone;endFill=0;startFill=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;labelBackgroundColor=none;" target="entity_bus_stops" value="1 : N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_routes_buses_1" edge="1" parent="1" source="entity_routes" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=0;fontSize=10;fontFamily=Segoe UI,Arial;fontColor=default;strokeWidth=2;endArrow=ERmany;startArrow=ERone;endFill=0;startFill=0;exitX=0;exitY=0.3;exitDx=0;exitDy=0;entryX=1;entryY=0.3;entryDx=0;entryDy=0;labelBackgroundColor=none;" target="entity_buses" value="1 : N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_routes_college_bus_passes_2" edge="1" parent="1" source="entity_routes" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=0;fontSize=10;fontFamily=Segoe UI,Arial;fontColor=default;strokeWidth=2;endArrow=ERmany;startArrow=ERone;endFill=0;startFill=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=1;entryY=0.35;entryDx=0;entryDy=0;labelBackgroundColor=none;" target="entity_college_bus_passes" value="1 : N (Pass covers Route)">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1240" y="40" />
+              <mxPoint x="470" y="40" />
+              <mxPoint x="470" y="580" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_buses_seats_3" edge="1" parent="1" source="entity_buses" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=0;fontSize=10;fontFamily=Segoe UI,Arial;fontColor=default;strokeWidth=2;endArrow=ERmany;startArrow=ERone;endFill=0;startFill=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;labelBackgroundColor=none;" target="entity_seats" value="1 : N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_buses_bookings_4" edge="1" parent="1" source="entity_buses" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=0;fontSize=10;fontFamily=Segoe UI,Arial;fontColor=default;strokeWidth=2;endArrow=ERmany;startArrow=ERone;endFill=0;startFill=0;exitX=1;exitY=0.65;exitDx=0;exitDy=0;entryX=1;entryY=0.2;entryDx=0;entryDy=0;labelBackgroundColor=none;" target="entity_bookings" value="1 : N (Bus Bookings)">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="970" y="340" />
+              <mxPoint x="970" y="915" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_seats_bookings_5" edge="1" parent="1" source="entity_seats" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=0;fontSize=10;fontFamily=Segoe UI,Arial;fontColor=default;strokeWidth=2;endArrow=ERmany;startArrow=ERone;endFill=0;startFill=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;labelBackgroundColor=none;" target="entity_bookings" value="1 : N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_bus_stops_bookings_6" edge="1" parent="1" source="entity_bus_stops" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=0;fontSize=10;fontFamily=Segoe UI,Arial;fontColor=default;strokeWidth=2;endArrow=ERmany;startArrow=ERone;endFill=0;startFill=0;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;labelBackgroundColor=none;" target="entity_bookings" value="1 : N (Boarding/Drop Stops)">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="940" y="580" />
+              <mxPoint x="940" y="1025" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_users_college_bus_passes_7" edge="1" parent="1" source="entity_users" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=0;fontSize=10;fontFamily=Segoe UI,Arial;fontColor=default;strokeWidth=2;endArrow=ERmany;startArrow=ERone;endFill=0;startFill=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;labelBackgroundColor=none;" target="entity_college_bus_passes" value="1 : N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_users_transactions_8" edge="1" parent="1" source="entity_users" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=0;fontSize=10;fontFamily=Segoe UI,Arial;fontColor=default;strokeWidth=2;endArrow=ERmany;startArrow=ERone;endFill=0;startFill=0;exitX=0;exitY=0.6;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;labelBackgroundColor=none;" target="entity_transactions" value="1 : N (Wallet/Fare Ledger)">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="30" y="275" />
+              <mxPoint x="30" y="1045" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_users_bookings_9" edge="1" parent="1" source="entity_users" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=0;fontSize=10;fontFamily=Segoe UI,Arial;fontColor=default;strokeWidth=2;endArrow=ERmany;startArrow=ERone;endFill=0;startFill=0;exitX=1;exitY=0.7;exitDx=0;exitDy=0;entryX=0;entryY=0.25;entryDx=0;entryDy=0;labelBackgroundColor=none;" target="entity_bookings" value="1 : N (Passenger Bookings)">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="490" y="305" />
+              <mxPoint x="490" y="935" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_bookings_transactions_10" edge="1" parent="1" source="entity_bookings" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=0;fontSize=10;fontFamily=Segoe UI,Arial;fontColor=default;strokeWidth=2;endArrow=ERmany;startArrow=ERone;endFill=0;startFill=0;exitX=0;exitY=0.65;exitDx=0;exitDy=0;entryX=1;entryY=0.65;entryDx=0;entryDy=0;labelBackgroundColor=none;" target="entity_transactions" value="1 : 0..1 (Settles Booking)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -9,12 +9,12 @@
     "dev": "node --watch server.js",
     "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js",
     "test:coverage": "node --experimental-vm-modules node_modules/jest/bin/jest.js --coverage",
-    "lint": "eslint src/ tests/",
-    "lint:fix": "eslint src/ tests/ --fix",
-    "format": "prettier --write \"src/**/*.js\" \"tests/**/*.js\" \"public/**/*.js\"",
-    "format:check": "prettier --check \"src/**/*.js\" \"tests/**/*.js\" \"public/**/*.js\"",
+    "lint": "eslint sources/ server.js",
+    "lint:fix": "eslint sources/ server.js --fix",
+    "format": "prettier --write \"sources/**/*.js\" \"tests/**/*.js\" \"public/**/*.js\"",
+    "format:check": "prettier --check \"sources/**/*.js\" \"tests/**/*.js\" \"public/**/*.js\"",
     "db:init": "node scripts/seed-db.js",
-    "db:reset": "mysql -u root -p < schema.sql"
+    "db:reset": "mysql -u root -p < database/schema.sql"
   },
   "keywords": [
     "esp32",
@@ -25,7 +25,7 @@
     "rfid",
     "bus-tracking"
   ],
-  "author": "Shubham Sedai",
+  "author": "SYP Project Contributors",
   "license": "ISC",
   "dependencies": {
     "bcryptjs": "^3.0.3",

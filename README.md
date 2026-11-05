@@ -1,158 +1,108 @@
-# Integrated Bus Tracking, Digital Fare Payment, and Seat Reservation System
+# 🚍 Integrated Smart Bus Transit System
 
-**2nd-Year Semester Project (SYP 2026)**  
+**Second Year Project (SYP 2026)**  
 **Institution:** Itahari International College / London Metropolitan University  
-**Student Name:** Shubham Sedai | **Student ID:** 25028947  
-**Supervisor:** Mr. Achyut Parajuli  
 
 ---
 
-## 🌟 Executive Summary
+## 📌 Overview
+This project is an integrated public and college transit management system designed to address common transit challenges such as unpredictable bus arrivals, manual cash handling, and uncontrolled seat booking. 
 
-This project delivers an end-to-end smart public and university transit platform designed for beginner-friendly deployment, high reliability, and real-time interaction. It combines IoT hardware telemetry with a modular Node.js backend and a responsive Leaflet.js web application.
-
-### Key Capabilities:
-1. **Live GPS Bus Tracking & Telemetry**: Streams coordinates from an ESP32 micro-controller (or browser Device GPS) via HTTP POST / WebSockets to an interactive OpenStreetMap view.
-2. **Dynamic 10-Minute Seat Reservation**: Atomic reservation engine with a 10-minute hold timer, seat layout visualization, and double-booking conflict prevention.
-3. **Contactless RFID Tap-to-Pay**: Physical RC522 card reader emulation with student smart cards, instant balance deduction, and audio feedback.
-4. **College Bus Fees & Student Pass Portal**: Semester and monthly transit pass issuance with eSewa, Khalti, Stripe, and Razorpay payment options.
-5. **System Device Geolocation & Driver Mode**: Live browser GPS locating the user, computing distance to bus and ETA, and allowing any phone/laptop to act as the live bus beacon.
-6. **JWT Authentication**: Complete registration and login system with bcrypt password hashing and role-based permissions (`PASSENGER`, `DRIVER`, `ADMIN`).
+The system connects an IoT hardware tracking device (ESP32 with GPS and RFID) to a Node.js/Express backend, serving real-time telemetry and map updates to a web dashboard built with Leaflet.js and Socket.IO.
 
 ---
 
-## 💻 Tech Stack (Minimal & Easy to Run)
-
-| Layer | Technologies Used | Purpose |
-|---|---|---|
-| **Backend API** | Node.js (ES Modules), Express.js | REST API endpoints, routing, validation |
-| **Real-Time Stream** | Socket.IO (WebSockets) | Sub-second telemetry & seat change broadcast |
-| **Database** | MySQL 8.0+ / In-Memory Fallback | Dual-mode storage (runs with or without MySQL installed) |
-| **Authentication** | JWT (`jsonwebtoken`), `bcryptjs` | Secure session tokens and encrypted passwords |
-| **Frontend UI** | HTML5, CSS3, Vanilla JavaScript | Fast, zero-build lightweight frontend |
-| **Interactive Map** | Leaflet.js, OpenStreetMap | Route polyline, stop markers, animated bus icon |
-| **Hardware** | ESP32, NEO-6M GPS, RC522 RFID, SIM800L | Firmware written in Arduino C++ (`firmware/`) |
+## ✨ Core Features
+*   **Live GPS Bus Tracking:** Real-time bus position tracking along designated routes using Socket.IO and Leaflet.js.
+*   **Dynamic Seat Reservation:** Seat booking with an automatic 10-minute hold lock to prevent double bookings.
+*   **Contactless RFID Tap-to-Pay:** Simulates automated on-board card tap fare deduction with instant wallet balance updates.
+*   **College Bus Fees & Student Pass:** Manages monthly and semester transit pass subscriptions with integrated payment simulations (eSewa, Khalti, Stripe).
+*   **Driver & Device Geolocation Mode:** Allows drivers to stream their live device GPS (`navigator.geolocation`) directly as the bus position.
+*   **JWT Authentication & RBAC:** Secure user registration and login with bcrypt password hashing and Role-Based Access Control (Passenger, Driver, Admin).
 
 ---
 
-## 🚀 Quick Start Guide (Run in 1 Minute)
+## 🛠️ Tech Stack
+*   **Backend:** Node.js (ES Modules), Express.js
+*   **Real-Time Communication:** Socket.IO
+*   **Database:** MySQL 8.0+ (with an automatic in-memory fallback for local development)
+*   **Frontend:** HTML5, CSS3, Vanilla JavaScript, Leaflet.js
+*   **Authentication:** JSON Web Tokens (JWT), bcryptjs
+*   **Hardware/Firmware:** ESP32, NEO-6M GPS Module, RC522 RFID Reader, SIM800L GSM (located in `firmware/`)
+*   **Testing:** Jest, Supertest
 
-### Prerequisites:
-- [Node.js](https://nodejs.org/) (v18.0.0 or higher)
+---
 
-### 1. Install Dependencies
-```bash
-npm install
+## 📂 Project Structure
+```text
+SYP-NEO/
+├── database/
+│   └── schema.sql              # Database schema & initial seed data
+├── ERD/
+│   └── bus_transit_erd.drawio  # Entity-Relationship Diagram (Draw.io format)
+├── firmware/
+│   └── esp32_bus_tracker.ino   # Arduino C++ code for ESP32 tracking unit
+├── public/
+│   ├── css/                    # Stylesheets
+│   ├── js/                     # Client scripts (map, auth, seats, socket)
+│   └── index.html              # Main web portal
+├── sources/
+│   ├── config/                 # Environment & seed data configs
+│   ├── db/                     # Connection pool & query handlers
+│   ├── middleware/             # JWT auth & validation middlewares
+│   ├── routes/                 # Express API routes
+│   ├── services/               # Socket.IO broadcasting service
+│   └── utils/                  # Helper functions & constants
+├── tests/
+│   └── integration/            # API integration test suite
+├── scripts/
+│   ├── seed-db.js              # Database seeding script
+│   ├── start-dev.ps1           # Windows startup script
+│   └── start-dev.sh            # Unix/Linux/macOS startup script
+├── server.js                   # Application entry point
+├── package.json                # Dependencies & scripts
+└── README.md                   # Project documentation (this file)
 ```
 
-### 2. Start the Server
-```bash
-npm start
-```
+---
 
-Open your browser at:  
-👉 **[http://localhost:5000](http://localhost:5000)**
+## 🚀 Getting Started
 
-> **Note on Database Storage:**  
-> The system features an **automatic dual-mode database**. If MySQL is running locally on port 3306, it connects seamlessly. If MySQL is not installed, it automatically boots in **In-Memory Relational Mode** so all features work out-of-the-box with zero setup required!
+### Prerequisites
+*   **Node.js** (v18 or higher)
+*   **MySQL 8.0+** (Optional: the application runs with an automatic in-memory fallback if MySQL is not running)
 
-### 3. Run Automated Tests
+### Installation
+1.  Clone or open the project directory:
+    ```bash
+    cd SYP-NEO
+    ```
+2.  Install dependencies:
+    ```bash
+    npm install
+    ```
+3.  Configure environment variables (if needed):
+    A default `.env` file is included with standard ports and configurations.
+
+4.  Initialize database (if using local MySQL):
+    ```bash
+    npm run db:init
+    ```
+
+5.  Run the server:
+    ```bash
+    npm start
+    ```
+6.  Open your browser and visit:
+    ```text
+    http://localhost:5000
+    ```
+
+---
+
+## 🧪 Running Tests
+Run the automated integration test suite to verify all endpoints (auth, seat lock, RFID, bus routes, telemetry):
+
 ```bash
 npm test
 ```
-*(Runs 13 automated integration tests verifying authentication, seat holds, RFID transactions, and college fee passes).*
-
----
-
-## 🏗️ System Architecture Diagram
-
-```
-+-------------------------------------------------------------+
-|                     HARDWARE LAYER                          |
-|  [ESP32] + [NEO-6M GPS] + [SIM800L GSM] + [RC522 RFID]      |
-+-------------------------------------------------------------+
-            | HTTP POST (Coordinates / RFID UID)
-            v
-+-------------------------------------------------------------+
-|                      NODE.JS BACKEND                        |
-|  - Express REST API (/api/telemetry, /api/seats, /api/auth) |
-|  - Dual-Mode DAL: MySQL Pool <-> In-Memory Fallback         |
-|  - Socket.IO Server (Event Emitter: bus_location_update)    |
-+-------------------------------------------------------------+
-       |                           |
-       | WebSockets (Real-Time)    | REST API (JSON)
-       v                           v
-+-------------------------------------------------------------+
-|                   WEB CLIENT (LEAFLET.JS)                   |
-|  - Interactive Map (Route 101, Waypoints, Live Bus Marker)  |
-|  - Device Geolocation & Proximity Metrics (ETA, Distance)   |
-|  - 10-Minute Seat Reservation Grid (1A - 4B)                |
-|  - College Bus Fee & Student Digital Pass Portal            |
-|  - Contactless RFID Tap-to-Pay Simulator                    |
-+-------------------------------------------------------------+
-```
-
----
-
-## 📁 Project Directory Structure
-
-```
-SYP-NEO/
-├── server.js                     # Server entry point & Socket.IO initialization
-├── schema.sql                    # Production MySQL 8.0 DDL scripts & seed data
-├── package.json                  # Dependencies & npm scripts
-├── firmware/
-│   └── esp32_bus_tracker.ino     # C++ firmware for ESP32 + GPS + RFID + SIM800L
-├── public/                       # Frontend Web Application
-│   ├── index.html                # Main transit dashboard & modals
-│   ├── css/
-│   │   └── style.css             # Unified dark-mode stylesheet
-│   └── js/
-│       ├── socket.js             # Socket.IO client & activity logger
-│       ├── auth.js               # Login, registration & user session state
-│       ├── map.js                # Leaflet map, device GPS & digital twin
-│       ├── seats.js              # Seat grid & 10-minute hold reservation
-│       ├── rfid.js               # Tap-to-pay simulation & chime audio
-│       └── collegeFees.js        # College bus fees & student transit pass
-├── src/                          # Backend Architecture
-│   ├── app.js                    # Express app & middleware config
-│   ├── config/                   # Central configuration & seed data
-│   ├── db/                       # Database queries & relational memory store
-│   ├── middleware/               # JWT authentication middleware
-│   ├── routes/                   # Modular REST API endpoints
-│   └── services/                 # Socket.IO notification service
-├── tests/                        # Automated Integration Tests
-│   └── integration/
-│       └── api.test.js           # 13 automated tests for all features
-└── docs/                         # Academic documentation & hardware wiring guides
-```
-
----
-
-## 🎓 Academic Defense & Viva Demonstration Guide
-
-When presenting this project to your university supervisor and external examiner:
-
-1. **Demonstrate User Authentication**:
-   - Show the **Log In** / **Register** modal in the header.
-   - Click the **Quick Demo: Student** button to instantly authenticate as `student@transit.edu`.
-   - Explain how `bcryptjs` securely hashes passwords and `jsonwebtoken` secures API calls.
-2. **Demonstrate Real-Time Bus Tracking**:
-   - Click **▶ Start Bus Movement** in the Digital Twin card.
-   - Point to the live animated bus moving smoothly along Route 101 stops.
-   - Explain that coordinates are broadcasted to the browser via Socket.IO events within milliseconds.
-3. **Demonstrate System Device GPS & Driver Mode**:
-   - Show that your browser accesses your real device position (`navigator.geolocation`).
-   - Click **📍 Center On Me** to view distance to the bus and arrival ETA.
-   - Toggle **📲 Driver Mode** to show that your phone/laptop can act as the physical transit bus.
-4. **Demonstrate 10-Minute Seat Reservation**:
-   - Click any green seat (e.g., Seat 2B).
-   - Click **Hold Seat (10 Mins)**: seat turns yellow, hold reference is generated, and concurrent bookings are rejected (`409 Conflict`).
-   - Click **Pay & Confirm** to simulate payment authorization via Stripe/Razorpay.
-5. **Demonstrate College Bus Fees & Passes**:
-   - Click **🎓 Pay College Bus Fees & Passes**.
-   - Show the student pass card for **Shubham Sedai** (`NP05CP4A250062`).
-   - Select **Semester Bus Pass (Rs. 12,000)** via **eSewa** or **Khalti** and process payment.
-6. **Demonstrate Contactless RFID Tap-to-Pay**:
-   - Select Student Shubham's RFID card (`E2806894`).
-   - Click **Tap RFID Card Onboard** to demonstrate instant fare deduction and audio chime.
