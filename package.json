@@ -2,19 +2,19 @@
   "name": "syp-smart-bus-transit",
   "version": "1.0.0",
   "description": "Integrated Bus Tracking, Digital Fare Payment, and Seat Reservation System",
-  "main": "server.js",
+  "main": "backend/server.js",
   "type": "module",
   "scripts": {
-    "start": "node server.js",
-    "dev": "node --watch server.js",
+    "start": "node backend/server.js",
+    "dev": "node --watch backend/server.js",
     "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js",
     "test:coverage": "node --experimental-vm-modules node_modules/jest/bin/jest.js --coverage",
-    "lint": "eslint sources/ server.js",
-    "lint:fix": "eslint sources/ server.js --fix",
-    "format": "prettier --write \"sources/**/*.js\" \"tests/**/*.js\" \"public/**/*.js\"",
-    "format:check": "prettier --check \"sources/**/*.js\" \"tests/**/*.js\" \"public/**/*.js\"",
-    "db:init": "node scripts/seed-db.js",
-    "db:reset": "mysql -u root -p < database/schema.sql"
+    "lint": "eslint backend/src backend/server.js",
+    "lint:fix": "eslint backend/src backend/server.js --fix",
+    "format": "prettier --write \"backend/src/**/*.js\" \"backend/tests/**/*.js\" \"frontend/**/*.js\"",
+    "format:check": "prettier --check \"backend/src/**/*.js\" \"backend/tests/**/*.js\" \"frontend/**/*.js\"",
+    "db:init": "node backend/scripts/seed-db.js",
+    "db:reset": "mysql -u root -p < backend/database/schema.sql"
   },
   "keywords": [
     "esp32",

@@ -1,10 +1,10 @@
 /** @type {import('eslint').Linter.Config[]} */
 export default [
   {
-    ignores: ['node_modules/', 'public/**/*.js', 'prototype/**', 'firmware/**', 'scripts/**', 'tests/**', '*.config.js'],
+    ignores: ['node_modules/', 'frontend/**/*.js', 'prototype/**', 'firmware/**', 'backend/scripts/**', 'backend/tests/**', '*.config.js'],
   },
   {
-    files: ['sources/**/*.js', 'server.js'],
+    files: ['backend/src/**/*.js', 'backend/server.js'],
     languageOptions: {
       ecmaVersion: 2022,
       sourceType: 'module',

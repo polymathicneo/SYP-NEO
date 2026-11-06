@@ -1,0 +1,1765 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Smart Bus Transit &amp; College Fee System | SYP 2026</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Leaflet CSS & JS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <!-- Socket.IO Client -->
+    <script src="/socket.io/socket.io.js"></script>
+
+    <!-- Application CSS -->
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body>
+    <!-- ============================================================
+       AUTH SCREEN — Wireframes 01 (Login) & 02 (Registration)
+       ============================================================ -->
+    <main class="auth-screen" id="auth-screen">
+      <div class="auth-shell">
+        <div class="auth-brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.9"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <rect x="5" y="2.5" width="14" height="17" rx="3"></rect>
+              <path d="M5 12h14"></path>
+              <path d="M8 6.5h2.5M13.5 6.5H16"></path>
+              <circle cx="8.7" cy="15.8" r="1.15" fill="currentColor" stroke="none"></circle>
+              <circle cx="15.3" cy="15.8" r="1.15" fill="currentColor" stroke="none"></circle>
+            </svg>
+          </span>
+          <span class="brand-copy">
+            <strong>Smart Bus Transit</strong>
+            <small>Your campus. Connected.</small>
+          </span>
+        </div>
+
+        <!-- LOGIN -->
+        <section class="auth-panel" id="auth-login-panel">
+          <h1 class="auth-title">Welcome back</h1>
+          <p class="auth-subtitle">Sign in to manage your campus commute.</p>
+
+          <div class="auth-message" id="auth-message"></div>
+
+          <form id="auth-login-form" onsubmit="handleLoginSubmit(event)">
+            <div class="field">
+              <label for="login-email">Email address</label>
+              <input
+                type="email"
+                id="login-email"
+                class="form-input"
+                placeholder="shubham@example.com"
+                required
+                autocomplete="username"
+              />
+            </div>
+
+            <div class="field">
+              <label for="login-password">Password</label>
+              <div class="password-field">
+                <input
+                  type="password"
+                  id="login-password"
+                  class="form-input"
+                  placeholder="••••••••"
+                  required
+                  autocomplete="current-password"
+                />
+                <button
+                  type="button"
+                  class="password-toggle"
+                  onclick="togglePasswordVisibility('login-password', this)"
+                  aria-label="Show password"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z"></path>
+                    <circle cx="12" cy="12" r="2.7"></circle>
+                    <path d="m4 4 16 16"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="form-between">
+              <label class="check-label"
+                ><input type="checkbox" id="remember-me" /> <span>Remember me</span></label
+              >
+              <a href="#" class="text-link" onclick="return false;">Forgot password?</a>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block btn-lg" id="btn-login-submit">
+              Sign In
+            </button>
+          </form>
+
+          <div class="auth-divider"></div>
+
+          <p class="demo-label">Explore a demo account</p>
+          <div class="demo-grid">
+            <button type="button" class="btn btn-outline" onclick="fillDemoAccount('student')">
+              Passenger
+            </button>
+            <button type="button" class="btn btn-outline" onclick="fillDemoAccount('driver')">
+              Driver
+            </button>
+            <button type="button" class="btn btn-outline" onclick="fillDemoAccount('admin')">
+              Admin
+            </button>
+          </div>
+
+          <p class="auth-switch">
+            New to Smart Bus?
+            <a
+              href="#"
+              onclick="
+                switchAuthTab('register');
+                return false;
+              "
+              >Register</a
+            >
+          </p>
+        </section>
+
+        <!-- REGISTRATION -->
+        <section class="auth-panel" id="auth-register-panel" hidden>
+          <h1 class="auth-title">Create your account</h1>
+          <p class="auth-subtitle">One account for every campus journey.</p>
+
+          <div class="auth-message" id="auth-message-register"></div>
+
+          <form id="auth-register-form" onsubmit="handleRegisterSubmit(event)">
+            <div class="field">
+              <label for="reg-name">Full name</label>
+              <input
+                type="text"
+                id="reg-name"
+                class="form-input"
+                placeholder="Shubham Sedai"
+                required
+                autocomplete="name"
+              />
+            </div>
+
+            <div class="field">
+              <label for="reg-email">Email address</label>
+              <input
+                type="email"
+                id="reg-email"
+                class="form-input"
+                placeholder="shubham@example.com"
+                required
+                autocomplete="email"
+              />
+            </div>
+
+            <div class="form-grid two">
+              <div class="field">
+                <label for="reg-phone">Phone number</label>
+                <input
+                  type="tel"
+                  id="reg-phone"
+                  class="form-input"
+                  placeholder="98XXXXXXXX"
+                  required
+                  autocomplete="tel"
+                />
+              </div>
+              <div class="field">
+                <label for="reg-role">Role</label>
+                <select id="reg-role" class="form-input">
+                  <option value="PASSENGER">PASSENGER</option>
+                  <option value="DRIVER">DRIVER</option>
+                  <option value="ADMIN">ADMIN</option>
+                </select>
+              </div>
+            </div>
+            <p class="field-hint">Available roles: PASSENGER / DRIVER / ADMIN</p>
+
+            <div class="form-grid two">
+              <div class="field">
+                <label for="reg-password">Password</label>
+                <div class="password-field">
+                  <input
+                    type="password"
+                    id="reg-password"
+                    class="form-input"
+                    placeholder="••••••••"
+                    required
+                    autocomplete="new-password"
+                    minlength="6"
+                  />
+                  <button
+                    type="button"
+                    class="password-toggle"
+                    onclick="togglePasswordVisibility('reg-password', this)"
+                    aria-label="Show password"
+                  >
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z"></path>
+                      <circle cx="12" cy="12" r="2.7"></circle>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+              <div class="field">
+                <label for="reg-confirm-password">Confirm password</label>
+                <div class="password-field">
+                  <input
+                    type="password"
+                    id="reg-confirm-password"
+                    class="form-input"
+                    placeholder="••••••••"
+                    required
+                    autocomplete="new-password"
+                    minlength="6"
+                  />
+                  <button
+                    type="button"
+                    class="password-toggle"
+                    onclick="togglePasswordVisibility('reg-confirm-password', this)"
+                    aria-label="Show password"
+                  >
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z"></path>
+                      <circle cx="12" cy="12" r="2.7"></circle>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-grid two">
+              <div class="field">
+                <label for="reg-student-id"
+                  >Student ID <span class="optional">(optional)</span></label
+                >
+                <input type="text" id="reg-student-id" class="form-input" placeholder="25028947" />
+              </div>
+              <div class="field">
+                <label for="reg-rfid-uid">RFID UID <span class="optional">(optional)</span></label>
+                <input
+                  type="text"
+                  id="reg-rfid-uid"
+                  class="form-input"
+                  placeholder="Enter card UID"
+                />
+              </div>
+            </div>
+
+            <label class="check-label terms-checkbox">
+              <input type="checkbox" id="reg-terms" required />
+              <span>I agree to the Terms of Service and Privacy Policy.</span>
+            </label>
+
+            <button type="submit" class="btn btn-primary btn-block btn-lg" id="btn-register-submit">
+              Create Account
+            </button>
+          </form>
+
+          <p class="auth-switch">
+            Already have an account?
+            <a
+              href="#"
+              onclick="
+                switchAuthTab('login');
+                return false;
+              "
+              >Sign in</a
+            >
+          </p>
+        </section>
+      </div>
+    </main>
+
+    <!-- ============================================================
+       APP HEADER
+       ============================================================ -->
+    <header class="app-header" id="app-header" hidden>
+      <div class="header-inner">
+        <a class="app-brand" href="#" onclick="return false;">
+          <span class="brand-mark" aria-hidden="true">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.9"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <rect x="5" y="2.5" width="14" height="17" rx="3"></rect>
+              <path d="M5 12h14"></path>
+              <path d="M8 6.5h2.5M13.5 6.5H16"></path>
+              <circle cx="8.7" cy="15.8" r="1.15" fill="currentColor" stroke="none"></circle>
+              <circle cx="15.3" cy="15.8" r="1.15" fill="currentColor" stroke="none"></circle>
+            </svg>
+          </span>
+          <span class="brand-copy">
+            <strong>Smart Bus Transit</strong>
+            <small>Your campus. Connected.</small>
+          </span>
+        </a>
+
+        <nav class="admin-nav" id="admin-nav" hidden>
+          <a
+            href="#admin-overview"
+            class="active"
+            data-admin-section="overview"
+            onclick="showAdminSection('overview'); return false;"
+            >Overview</a
+          >
+          <a
+            href="#admin-users"
+            data-admin-section="users"
+            onclick="showAdminSection('users'); return false;"
+            >Users</a
+          >
+          <a
+            href="#admin-routes"
+            data-admin-section="routes"
+            onclick="showAdminSection('routes'); return false;"
+            >Routes</a
+          >
+          <a
+            href="#admin-seats"
+            data-admin-section="seats"
+            onclick="showAdminSection('seats'); return false;"
+            >Seats</a
+          >
+          <a
+            href="#admin-reports"
+            data-admin-section="reports"
+            onclick="showAdminSection('reports'); return false;"
+            >Reports</a
+          >
+        </nav>
+
+        <label class="header-search" id="header-search">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.9"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <circle cx="11" cy="11" r="6.5"></circle>
+            <path d="m16 16 4 4"></path>
+          </svg>
+          <input
+            type="search"
+            placeholder="Search buses, routes or stops"
+            aria-label="Search buses, routes or stops"
+          />
+        </label>
+
+        <div class="header-actions" id="header-auth-section"></div>
+      </div>
+    </header>
+
+    <!-- ============================================================
+       STUDENT DASHBOARD — Wireframe 03
+       ============================================================ -->
+    <main class="page" id="student-view" hidden>
+      <div class="page-inner">
+        <div class="page-head">
+          <div>
+            <h1>Your campus commute</h1>
+            <p>
+              Itahari International College &middot;
+              <span id="dashboard-date">Tuesday, 3 November 2026</span>
+            </p>
+          </div>
+          <span class="system-status"><i class="dot"></i> All systems operational</span>
+        </div>
+
+        <div class="student-grid">
+          <!-- LEFT COLUMN -->
+          <div class="left-stack">
+            <!-- Live Bus Telemetry -->
+            <section class="card stat-card telemetry-card" id="telemetry-card">
+              <div class="card-head">
+                <h3 class="card-title-with-icon">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.9"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <rect x="2.5" y="3.5" width="19" height="13" rx="2"></rect>
+                    <path d="M8 20.5h8M12 16.5v4"></path>
+                  </svg>
+                  Live Bus Telemetry
+                </h3>
+                <span class="live-pill"
+                  ><i class="dot"></i> <span id="stream-status">Live</span></span
+                >
+              </div>
+              <div class="stat-value-row">
+                <strong class="stat-value" id="disp-bus-id">BUS-01</strong>
+                <span class="stat-side">R01</span>
+              </div>
+              <p class="card-meta telemetry-speed">
+                <span id="disp-speed">28 km/h</span> &middot;
+                <span id="seat-occupancy">6 of 8 seats occupied</span>
+              </p>
+              <p class="card-meta telemetry-coords">
+                GPS <span id="disp-lat">27.700769</span>, <span id="disp-lng">85.300140</span>
+              </p>
+              <div class="telemetry-demo">
+                <button
+                  class="btn btn-primary btn-sm"
+                  type="button"
+                  id="btn-toggle-sim"
+                  onclick="toggleBusSimulation()"
+                  aria-pressed="false"
+                >
+                  Start live demo
+                </button>
+                <button class="btn btn-outline btn-sm" type="button" onclick="resetBusPosition()">
+                  Reset
+                </button>
+              </div>
+              <p class="demo-note" id="demo-note">
+                Simulates BUS-01 GPS updates every 3 seconds.
+              </p>
+            </section>
+
+            <!-- Device GPS -->
+            <section class="card stat-card">
+              <div class="card-head">
+                <h3 class="card-title-with-icon">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.9"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M12 21s7-5.7 7-11a7 7 0 1 0-14 0c0 5.3 7 11 7 11Z"></path>
+                    <circle cx="12" cy="10" r="2.6"></circle>
+                  </svg>
+                  Device GPS
+                </h3>
+                <span class="status-pill" id="device-status">Active</span>
+              </div>
+              <div class="stat-value-row">
+                <strong class="stat-value">Connected</strong>
+                <span class="stat-side" id="user-accuracy">&plusmn; 5 m</span>
+              </div>
+              <p class="card-meta">
+                <span id="user-coords">26.664&deg; N, 87.274&deg; E</span> &middot; Updated now
+              </p>
+              <p class="card-meta card-meta-sub">
+                Bus <span id="dist-to-bus">- km</span> away &middot; ETA
+                <span id="eta-to-bus">- mins</span> &middot;
+                <span id="nearest-stop">Locating&hellip;</span>
+              </p>
+            </section>
+
+            <!-- RFID Payment -->
+            <section class="card stat-card">
+              <div class="card-head">
+                <h3 class="card-title-with-icon">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.9"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <rect x="2.5" y="5" width="19" height="14" rx="2.5"></rect>
+                    <path d="M2.5 10h19M6 14.5h4"></path>
+                  </svg>
+                  RFID Payment
+                </h3>
+                <span class="head-actions">
+                  <span class="status-pill">Active</span>
+                  <button
+                    type="button"
+                    class="mini-icon-btn"
+                    onclick="performRfidTap()"
+                    title="Simulate RFID tap"
+                    aria-label="Simulate RFID tap"
+                  >
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.9"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M8.5 8.7a6.6 6.6 0 0 0 0 6.6"></path>
+                      <path d="M12 6.2a10 10 0 0 0 0 11.6"></path>
+                      <path d="M15.5 3.8a13.2 13.2 0 0 0 0 16.4"></path>
+                    </svg>
+                  </button>
+                </span>
+              </div>
+              <div class="stat-value-row">
+                <strong class="stat-value" id="rfid-balance">NPR 500</strong>
+                <span class="stat-side">Balance</span>
+              </div>
+              <p class="card-meta">Card &bull;&bull; 8A2F &middot; Last fare NPR 50</p>
+            </section>
+
+            <!-- College Fees -->
+            <section class="card stat-card">
+              <div class="card-head">
+                <h3 class="card-title-with-icon">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.9"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="m22 9.5-10-5-10 5 10 5 10-5Z"></path>
+                    <path d="M6 11.5v5c0 1.2 2.7 2.5 6 2.5s6-1.3 6-2.5v-5"></path>
+                  </svg>
+                  College Fees
+                </h3>
+                <span class="status-pill" id="fees-status">Active</span>
+              </div>
+              <div class="stat-value-row">
+                <strong class="stat-value" id="fees-pass-type">Monthly</strong>
+                <span class="stat-side">Pass</span>
+              </div>
+              <p class="card-meta">
+                Valid through <span id="fees-valid-until">30 Nov</span> &middot;
+                <a
+                  href="#"
+                  class="text-link"
+                  onclick="
+                    openCollegeFeeModal();
+                    return false;
+                  "
+                  >View pass</a
+                >
+              </p>
+            </section>
+          </div>
+
+          <!-- CENTER COLUMN -->
+          <div class="center-stack">
+            <section class="card map-card">
+              <div class="card-head map-head">
+                <h3>Live bus tracking</h3>
+                <span class="live-pill"
+                  ><i class="dot"></i> <span id="map-live-time">Live &middot; 5 sec ago</span></span
+                >
+              </div>
+              <div class="map-wrap">
+                <div id="map"></div>
+                <span class="map-route-chip"
+                  ><i class="route-dot"></i> R01 &middot; Campus shuttle</span
+                >
+                <div class="map-bus-popup">
+                  <strong><span id="map-bus-number">BUS-01</span> &middot; Route R01</strong>
+                  <span>Campus arrival in <b id="map-eta">8</b> min</span>
+                </div>
+              </div>
+              <p class="map-foot">Schematic map &middot; Leaflet.js view</p>
+            </section>
+
+            <section class="card bus-controls">
+              <div class="card-head">
+                <h3>Bus Controls</h3>
+                <span class="status-pill">Active</span>
+              </div>
+              <div class="controls-body">
+                <div class="control-block">
+                  <span class="eyebrow">Route R01</span>
+                  <strong>Itahari Chowk &rarr; IIC campus</strong>
+                </div>
+                <div class="control-block align-right">
+                  <span class="eyebrow">Next departure</span>
+                  <strong>08:30 AM</strong>
+                </div>
+              </div>
+              <div class="controls-actions">
+                <button class="btn btn-outline" onclick="refreshGps()">Refresh GPS</button>
+                <button class="btn btn-outline" onclick="viewRoute()">View route</button>
+                <button class="btn btn-outline" onclick="completeTripDemo()">Complete trip</button>
+                <a
+                  href="#"
+                  class="text-link"
+                  onclick="
+                    reportIssue();
+                    return false;
+                  "
+                  >Report an issue</a
+                >
+              </div>
+            </section>
+          </div>
+
+          <!-- RIGHT COLUMN -->
+          <div class="right-stack">
+            <section class="card seat-summary-card">
+              <div class="card-head">
+                <h3>Seat Reservation</h3>
+                <span class="head-icon" aria-hidden="true">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.9"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <rect x="5" y="2.5" width="14" height="17" rx="3"></rect>
+                    <path d="M5 12h14"></path>
+                    <path d="M8 6.5h2.5M13.5 6.5H16"></path>
+                  </svg>
+                </span>
+              </div>
+              <p class="card-sub">BUS-01 &middot; R01 &middot; 08:30 AM</p>
+              <div id="seat-summary">
+                <p class="summary-state">No seat selected</p>
+                <div class="seat-box">
+                  <div>
+                    <span class="mini-label">Selected seat</span>
+                    <strong class="seat-number muted">&mdash;</strong>
+                  </div>
+                  <span class="hold-badge muted">Available</span>
+                </div>
+                <p class="summary-note">Choose your seat for a more comfortable commute.</p>
+                <button class="btn btn-primary btn-block" onclick="openPaymentModal()">
+                  Reserve a seat
+                </button>
+              </div>
+            </section>
+
+            <section class="card activity-card">
+              <div class="card-head">
+                <h3>Activity Log</h3>
+                <a href="#" class="text-link" onclick="return false;">View all</a>
+              </div>
+              <div class="activity-feed" id="activity-feed">
+                <div class="activity-item">
+                  <div class="activity-copy">
+                    <strong>RFID fare paid &middot; NPR 50</strong
+                    ><span>Yesterday &middot; Card &bull;&bull; 8A2F</span>
+                  </div>
+                  <span class="activity-status completed">Completed</span>
+                </div>
+                <div class="activity-item">
+                  <div class="activity-copy">
+                    <strong>Monthly pass activated</strong><span>01 Nov &middot; College fees</span>
+                  </div>
+                  <span class="activity-status completed">Active</span>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- ============================================================
+       ADMIN DASHBOARD — Wireframe 06
+       ============================================================ -->
+    <main class="page admin-view" id="admin-view" hidden>
+      <div class="page-inner">
+        <div class="page-head">
+          <div>
+            <h1 id="admin-page-title">Transit administration</h1>
+            <p id="admin-page-subtitle">Manage access, campus routes and payment activity.</p>
+          </div>
+          <button class="btn btn-outline export-btn" type="button" onclick="exportAdminReport()">
+            Export report <span aria-hidden="true">&#8595;</span>
+          </button>
+        </div>
+
+        <!-- OVERVIEW -->
+        <section class="admin-section" id="admin-section-overview">
+          <div class="metric-grid">
+            <section class="card metric-card">
+              <span class="metric-label">Registered users</span>
+              <strong class="metric-value" id="admin-total-users">—</strong>
+              <small id="admin-user-breakdown">Loading accounts…</small>
+            </section>
+            <section class="card metric-card">
+              <span class="metric-label">Active routes</span>
+              <strong class="metric-value" id="admin-active-routes">—</strong>
+              <small id="admin-route-breakdown">Loading routes…</small>
+            </section>
+            <section class="card metric-card">
+              <span class="metric-label">Payments today</span>
+              <strong class="metric-value" id="admin-payments-today">—</strong>
+              <small id="admin-payment-count">Loading transactions…</small>
+            </section>
+          </div>
+
+          <div class="admin-grid">
+            <section class="card user-management">
+              <div class="panel-head">
+                <h3>User management</h3>
+                <div class="panel-actions">
+                  <button class="btn btn-outline btn-sm" type="button" onclick="openAdminUserFilters()">
+                    Filter
+                  </button>
+                  <button class="btn btn-primary btn-sm" type="button" onclick="openAdminUserModal('add')">
+                    + Add user
+                  </button>
+                </div>
+              </div>
+              <div class="table-scroll">
+                <table class="admin-table">
+                  <thead>
+                    <tr>
+                      <th>NAME / ID</th>
+                      <th>ROLE</th>
+                      <th>STATUS</th>
+                      <th>ACTIONS</th>
+                    </tr>
+                  </thead>
+                  <tbody id="admin-recent-users"></tbody>
+                </table>
+              </div>
+              <div class="admin-empty" id="admin-recent-users-empty" hidden>
+                No user accounts found.
+              </div>
+            </section>
+
+            <div class="admin-side">
+              <section class="card route-management">
+                <div class="panel-head">
+                  <h3>Route management</h3>
+                  <a href="#" class="text-link" onclick="openAdminRouteModal(); return false;"
+                    >+ Add route</a
+                  >
+                </div>
+                <div id="admin-route-summary">
+                  <p class="muted-line">Loading routes…</p>
+                </div>
+                <p class="muted-line">
+                  <span id="admin-route-count-line">0 routes configured</span> &middot;
+                  <a href="#" class="text-link" onclick="showAdminSection('routes'); return false;"
+                    >View all routes &rarr;</a
+                  >
+                </p>
+              </section>
+
+              <section class="card transaction-reports">
+                <div class="panel-head">
+                  <h3>Transaction reports</h3>
+                  <a href="#" class="text-link" onclick="showAdminSection('reports'); return false;"
+                    >View all</a
+                  >
+                </div>
+                <div id="admin-recent-transactions">
+                  <p class="muted-line">Loading transactions…</p>
+                </div>
+              </section>
+            </div>
+          </div>
+        </section>
+
+        <!-- USERS -->
+        <section class="admin-section" id="admin-section-users" hidden>
+          <section class="card admin-panel">
+            <div class="panel-head">
+              <div>
+                <h3>All users</h3>
+                <p class="panel-sub" id="admin-users-count">Loading accounts…</p>
+              </div>
+              <div class="panel-actions">
+                <button class="btn btn-primary btn-sm" type="button" onclick="openAdminUserModal('add')">
+                  + Add user
+                </button>
+              </div>
+            </div>
+
+            <div class="admin-toolbar">
+              <label class="admin-search">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.9"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <circle cx="11" cy="11" r="6.5"></circle>
+                  <path d="m16 16 4 4"></path>
+                </svg>
+                <input
+                  id="admin-user-search"
+                  type="search"
+                  placeholder="Search name, email, student ID or RFID…"
+                  autocomplete="off"
+                  oninput="onAdminUserFilterInput()"
+                />
+              </label>
+              <select id="admin-user-role" class="form-input admin-select" onchange="loadAdminUsers()">
+                <option value="">All roles</option>
+                <option value="PASSENGER">Passengers</option>
+                <option value="DRIVER">Drivers</option>
+                <option value="ADMIN">Administrators</option>
+              </select>
+              <select
+                id="admin-user-status"
+                class="form-input admin-select"
+                onchange="loadAdminUsers()"
+              >
+                <option value="">All statuses</option>
+                <option value="active">Active</option>
+                <option value="disabled">Disabled</option>
+              </select>
+              <button class="btn btn-outline btn-sm" type="button" onclick="resetAdminUserFilters()">
+                Reset
+              </button>
+            </div>
+
+            <div class="table-scroll">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>NAME / ID</th>
+                    <th>EMAIL</th>
+                    <th>ROLE</th>
+                    <th>STATUS</th>
+                    <th>ACTIONS</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-users-table-body"></tbody>
+              </table>
+            </div>
+            <div class="admin-empty" id="admin-users-empty" hidden>
+              No users match the current filters.
+            </div>
+          </section>
+        </section>
+
+        <!-- ROUTES -->
+        <section class="admin-section" id="admin-section-routes" hidden>
+          <section class="card admin-panel">
+            <div class="panel-head">
+              <div>
+                <h3>Campus routes</h3>
+                <p class="panel-sub" id="admin-routes-count">Loading routes…</p>
+              </div>
+              <div class="panel-actions">
+                <button class="btn btn-primary btn-sm" type="button" onclick="openAdminRouteModal()">
+                  + Add route
+                </button>
+              </div>
+            </div>
+
+            <div class="table-scroll">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>ROUTE</th>
+                    <th>PATH</th>
+                    <th>DISTANCE</th>
+                    <th>BASE FARE</th>
+                    <th>STOPS</th>
+                    <th>BUSES</th>
+                    <th>STATUS</th>
+                    <th>ACTIONS</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-routes-table-body"></tbody>
+              </table>
+            </div>
+            <div class="admin-empty" id="admin-routes-empty" hidden>
+              No routes configured yet. Add the first campus route above.
+            </div>
+          </section>
+
+          <section class="card admin-panel admin-fleet-panel">
+            <div class="panel-head">
+              <div>
+                <h3>Fleet assignments</h3>
+                <p class="panel-sub">Buses currently attached to configured routes.</p>
+              </div>
+            </div>
+            <div id="admin-fleet-list" class="admin-fleet-list">
+              <p class="muted-line">Loading fleet…</p>
+            </div>
+          </section>
+        </section>
+
+        <!-- SEATS -->
+        <section class="admin-section" id="admin-section-seats" hidden>
+          <section class="card admin-panel">
+            <div class="panel-head">
+              <div>
+                <h3>Seat reservations</h3>
+                <p class="panel-sub" id="admin-seats-count">Loading seats…</p>
+              </div>
+              <div class="panel-actions">
+                <button class="btn btn-outline btn-sm" type="button" onclick="loadAdminSeats()">
+                  Refresh
+                </button>
+              </div>
+            </div>
+
+            <div class="admin-toolbar">
+              <input
+                id="admin-seat-date"
+                class="form-input admin-select"
+                type="date"
+                onchange="loadAdminSeats()"
+                aria-label="Travel date"
+              />
+              <select
+                id="admin-seat-bus"
+                class="form-input admin-select"
+                onchange="loadAdminSeats()"
+                aria-label="Bus"
+              >
+                <option value="">All buses</option>
+              </select>
+              <select
+                id="admin-seat-status"
+                class="form-input admin-select"
+                onchange="loadAdminSeats()"
+                aria-label="Seat status"
+              >
+                <option value="">All statuses</option>
+                <option value="AVAILABLE">Available</option>
+                <option value="LOCKED">Locked / held</option>
+                <option value="BOOKED">Booked / confirmed</option>
+              </select>
+              <label class="admin-search">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.9"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <circle cx="11" cy="11" r="6.5"></circle>
+                  <path d="m16 16 4 4"></path>
+                </svg>
+                <input
+                  id="admin-seat-search"
+                  type="search"
+                  placeholder="Search seats or passengers…"
+                  autocomplete="off"
+                  oninput="onAdminSeatFilterInput()"
+                />
+              </label>
+              <button class="btn btn-outline btn-sm" type="button" onclick="resetAdminSeatFilters()">
+                Reset
+              </button>
+            </div>
+
+            <div class="table-scroll">
+              <table class="admin-table admin-seat-table">
+                <thead>
+                  <tr>
+                    <th>SEAT</th>
+                    <th>BUS / ROUTE</th>
+                    <th>STATUS</th>
+                    <th>PASSENGER</th>
+                    <th>REFERENCE</th>
+                    <th>LOCKED UNTIL</th>
+                    <th>ACTIONS</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-seats-table-body"></tbody>
+              </table>
+            </div>
+            <div class="admin-empty" id="admin-seats-empty" hidden>
+              No seats match the current filters.
+            </div>
+          </section>
+        </section>
+
+        <!-- REPORTS -->
+        <section class="admin-section" id="admin-section-reports" hidden>
+          <div class="metric-grid admin-report-metrics">
+            <section class="card metric-card">
+              <span class="metric-label">Total revenue</span>
+              <strong class="metric-value" id="admin-report-revenue">—</strong>
+              <small>All successful transactions</small>
+            </section>
+            <section class="card metric-card">
+              <span class="metric-label">Transactions</span>
+              <strong class="metric-value" id="admin-report-transactions">—</strong>
+              <small>Completed payments</small>
+            </section>
+            <section class="card metric-card">
+              <span class="metric-label">Collected today</span>
+              <strong class="metric-value" id="admin-report-today">—</strong>
+              <small id="admin-report-today-count">0 transactions today</small>
+            </section>
+            <section class="card metric-card">
+              <span class="metric-label">Success rate</span>
+              <strong class="metric-value" id="admin-report-success">—</strong>
+              <small>Across the ledger</small>
+            </section>
+          </div>
+
+          <section class="card admin-panel">
+            <div class="panel-head">
+              <div>
+                <h3>Transaction ledger</h3>
+                <p class="panel-sub" id="admin-transactions-count">Loading transactions…</p>
+              </div>
+              <div class="panel-actions">
+                <button class="btn btn-outline btn-sm" type="button" onclick="exportAdminReport()">
+                  Export CSV
+                </button>
+              </div>
+            </div>
+
+            <div class="admin-toolbar">
+              <label class="admin-search">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.9"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <circle cx="11" cy="11" r="6.5"></circle>
+                  <path d="m16 16 4 4"></path>
+                </svg>
+                <input
+                  id="admin-transaction-search"
+                  type="search"
+                  placeholder="Search reference, user or remarks…"
+                  autocomplete="off"
+                  oninput="onAdminTransactionFilterInput()"
+                />
+              </label>
+              <select
+                id="admin-transaction-type"
+                class="form-input admin-select"
+                onchange="loadAdminReports()"
+              >
+                <option value="">All types</option>
+                <option value="TICKET_PURCHASE">Ticket purchase</option>
+                <option value="RFID_TAP_FARE">RFID fare</option>
+                <option value="WALLET_TOPUP">Wallet top-up</option>
+                <option value="COLLEGE_BUS_FEE">College bus fee</option>
+                <option value="REFUND">Refund</option>
+              </select>
+              <select
+                id="admin-transaction-status"
+                class="form-input admin-select"
+                onchange="loadAdminReports()"
+              >
+                <option value="">All statuses</option>
+                <option value="SUCCESS">Success</option>
+                <option value="PENDING">Pending</option>
+                <option value="FAILED">Failed</option>
+              </select>
+              <button class="btn btn-outline btn-sm" type="button" onclick="resetAdminReportFilters()">
+                Reset
+              </button>
+            </div>
+
+            <div class="table-scroll">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>REFERENCE</th>
+                    <th>USER</th>
+                    <th>TYPE</th>
+                    <th>AMOUNT</th>
+                    <th>METHOD</th>
+                    <th>STATUS</th>
+                    <th>DATE</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-transactions-table-body"></tbody>
+              </table>
+            </div>
+            <div class="admin-empty" id="admin-transactions-empty" hidden>
+              No transactions match the current filters.
+            </div>
+          </section>
+
+          <section class="card admin-panel">
+            <div class="panel-head">
+              <div>
+                <h3>Last 7 days</h3>
+                <p class="panel-sub">Successful payments collected per day.</p>
+              </div>
+            </div>
+            <div id="admin-revenue-bars" class="revenue-bars">
+              <p class="muted-line">Loading revenue chart…</p>
+            </div>
+          </section>
+        </section>
+      </div>
+    </main>
+
+    <!-- ============================================================
+       ADMIN MODALS
+       ============================================================ -->
+    <div class="modal-overlay" id="admin-user-modal">
+      <div class="modal-card admin-modal" role="dialog" aria-modal="true" aria-labelledby="admin-user-modal-title">
+        <div class="modal-head">
+          <div>
+            <h2 id="admin-user-modal-title">Add user</h2>
+            <p id="admin-user-modal-subtitle">Create a transit account for a student, driver or administrator.</p>
+          </div>
+          <button class="icon-close" type="button" onclick="closeAdminUserModal()" aria-label="Close">
+            &times;
+          </button>
+        </div>
+
+        <form id="admin-user-form" onsubmit="submitAdminUser(event)">
+          <input type="hidden" id="admin-user-id" />
+          <div class="field">
+            <label for="admin-user-name">Full name</label>
+            <input id="admin-user-name" class="form-input" type="text" required maxlength="100" />
+          </div>
+          <div class="form-grid two">
+            <div class="field">
+              <label for="admin-user-email">Email</label>
+              <input id="admin-user-email" class="form-input" type="email" required maxlength="150" />
+            </div>
+            <div class="field">
+              <label for="admin-user-phone">Phone</label>
+              <input id="admin-user-phone" class="form-input" type="tel" required maxlength="20" />
+            </div>
+          </div>
+          <div class="form-grid two">
+            <div class="field">
+              <label for="admin-user-role-input">Role</label>
+              <select id="admin-user-role-input" class="form-input" required>
+                <option value="PASSENGER">Passenger / Student</option>
+                <option value="DRIVER">Driver</option>
+                <option value="ADMIN">Administrator</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="admin-user-wallet">Wallet balance (NPR)</label>
+              <input id="admin-user-wallet" class="form-input" type="number" min="0" step="0.01" value="0" />
+            </div>
+          </div>
+          <div class="form-grid two">
+            <div class="field">
+              <label for="admin-user-student-id">Student ID</label>
+              <input id="admin-user-student-id" class="form-input" type="text" maxlength="50" />
+            </div>
+            <div class="field">
+              <label for="admin-user-rfid">RFID UID</label>
+              <input id="admin-user-rfid" class="form-input" type="text" maxlength="50" placeholder="e.g. E2806894" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="admin-user-college">College / institution</label>
+            <input id="admin-user-college" class="form-input" type="text" maxlength="150" />
+          </div>
+          <div class="field">
+            <label for="admin-user-password">
+              Password
+              <span id="admin-user-password-hint" class="optional-note">(required for new users)</span>
+            </label>
+            <input
+              id="admin-user-password"
+              class="form-input"
+              type="password"
+              autocomplete="new-password"
+              minlength="6"
+            />
+          </div>
+          <div class="modal-foot">
+            <button class="btn btn-outline" type="button" onclick="closeAdminUserModal()">Cancel</button>
+            <button class="btn btn-primary" type="submit" id="admin-user-submit">Save user</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="modal-overlay" id="admin-route-modal">
+      <div class="modal-card admin-modal" role="dialog" aria-modal="true" aria-labelledby="admin-route-modal-title">
+        <div class="modal-head">
+          <div>
+            <h2 id="admin-route-modal-title">Add route</h2>
+            <p>Create a campus route and its origin/destination stops.</p>
+          </div>
+          <button class="icon-close" type="button" onclick="closeAdminRouteModal()" aria-label="Close">
+            &times;
+          </button>
+        </div>
+
+        <form id="admin-route-form" onsubmit="submitAdminRoute(event)">
+          <div class="form-grid two">
+            <div class="field">
+              <label for="admin-route-number">Route number</label>
+              <input id="admin-route-number" class="form-input" type="text" placeholder="ROUTE-102" required maxlength="50" />
+            </div>
+            <div class="field">
+              <label for="admin-route-distance">Distance (km)</label>
+              <input id="admin-route-distance" class="form-input" type="number" min="0.1" step="0.1" value="10" required />
+            </div>
+          </div>
+          <div class="form-grid two">
+            <div class="field">
+              <label for="admin-route-origin">Origin</label>
+              <input id="admin-route-origin" class="form-input" type="text" required maxlength="100" />
+            </div>
+            <div class="field">
+              <label for="admin-route-destination">Destination</label>
+              <input id="admin-route-destination" class="form-input" type="text" required maxlength="100" />
+            </div>
+          </div>
+          <div class="form-grid two">
+            <div class="field">
+              <label for="admin-route-fare">Base fare (NPR)</label>
+              <input id="admin-route-fare" class="form-input" type="number" min="0" step="0.01" value="20" required />
+            </div>
+            <div class="field">
+              <label for="admin-route-origin-lat">Origin latitude</label>
+              <input id="admin-route-origin-lat" class="form-input" type="number" step="0.000001" value="27.700769" required />
+            </div>
+          </div>
+          <div class="form-grid two">
+            <div class="field">
+              <label for="admin-route-origin-lng">Origin longitude</label>
+              <input id="admin-route-origin-lng" class="form-input" type="number" step="0.000001" value="85.30014" required />
+            </div>
+            <div class="field">
+              <label for="admin-route-destination-lat">Destination latitude</label>
+              <input id="admin-route-destination-lat" class="form-input" type="number" step="0.000001" value="27.7289" required />
+            </div>
+          </div>
+          <div class="field">
+            <label for="admin-route-destination-lng">Destination longitude</label>
+            <input id="admin-route-destination-lng" class="form-input" type="number" step="0.000001" value="85.3421" required />
+          </div>
+          <div class="modal-foot">
+            <button class="btn btn-outline" type="button" onclick="closeAdminRouteModal()">Cancel</button>
+            <button class="btn btn-primary" type="submit" id="admin-route-submit">Create route</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="modal-overlay" id="admin-route-details-modal">
+      <div class="modal-card admin-modal" role="dialog" aria-modal="true" aria-labelledby="admin-route-details-title">
+        <div class="modal-head">
+          <div>
+            <h2 id="admin-route-details-title">Route details</h2>
+            <p id="admin-route-details-subtitle">Stops and fleet assignment.</p>
+          </div>
+          <button class="icon-close" type="button" onclick="closeAdminRouteDetails()" aria-label="Close">
+            &times;
+          </button>
+        </div>
+        <div id="admin-route-details-body"></div>
+        <div class="modal-foot">
+          <button class="btn btn-outline" type="button" onclick="closeAdminRouteDetails()">Close</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-overlay" id="admin-seat-modal">
+      <div class="modal-card admin-modal" role="dialog" aria-modal="true" aria-labelledby="admin-seat-modal-title">
+        <div class="modal-head">
+          <div>
+            <h2 id="admin-seat-modal-title">Reserve seat</h2>
+            <p id="admin-seat-modal-subtitle">Create or edit a seat reservation.</p>
+          </div>
+          <button class="icon-close" type="button" onclick="closeAdminSeatModal()" aria-label="Close">
+            &times;
+          </button>
+        </div>
+
+        <form id="admin-seat-form" onsubmit="submitAdminSeat(event)">
+          <input type="hidden" id="admin-seat-booking-id" />
+          <input type="hidden" id="admin-seat-id" />
+          <input type="hidden" id="admin-seat-bus-id" />
+
+          <div class="admin-seat-context" id="admin-seat-context">
+            Loading seat details…
+          </div>
+
+          <div class="form-grid two">
+            <div class="field">
+              <label for="admin-seat-user">Passenger</label>
+              <select id="admin-seat-user" class="form-input" required>
+                <option value="">Select a passenger</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="admin-seat-status-input">Reservation status</label>
+              <select id="admin-seat-status-input" class="form-input" required onchange="onAdminSeatStatusChange()">
+                <option value="LOCKED">Locked / held</option>
+                <option value="CONFIRMED">Booked / confirmed</option>
+                <option value="CANCELLED">Released / cancelled</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-grid two">
+            <div class="field">
+              <label for="admin-seat-travel-date">Travel date</label>
+              <input id="admin-seat-travel-date" class="form-input" type="date" required />
+            </div>
+            <div class="field">
+              <label for="admin-seat-locked-until">Lock expires at</label>
+              <input id="admin-seat-locked-until" class="form-input" type="datetime-local" />
+            </div>
+          </div>
+
+          <div class="form-grid two">
+            <div class="field">
+              <label for="admin-seat-boarding">Boarding stop</label>
+              <select id="admin-seat-boarding" class="form-input" onchange="updateAdminSeatFare()">
+                <option value="">Select boarding stop</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="admin-seat-drop">Drop-off stop</label>
+              <select id="admin-seat-drop" class="form-input" onchange="updateAdminSeatFare()">
+                <option value="">Select drop-off stop</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="admin-seat-fare">Fare amount (NPR)</label>
+            <input id="admin-seat-fare" class="form-input" type="number" min="0" step="0.01" value="50" />
+          </div>
+
+          <p class="optional-note" id="admin-seat-help">
+            Locked seats expire automatically. Confirmed seats remain booked until released.
+          </p>
+
+          <div class="modal-foot">
+            <button class="btn btn-outline" type="button" onclick="closeAdminSeatModal()">Cancel</button>
+            <button class="btn btn-primary" type="submit" id="admin-seat-submit">Save reservation</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- ============================================================
+       SEAT RESERVATION MODAL — Wireframe 04
+       ============================================================ -->
+    <div class="modal-overlay" id="seat-modal">
+      <div
+        class="modal-card seat-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="seat-modal-title"
+      >
+        <div class="modal-head">
+          <div>
+            <h2 id="seat-modal-title">Reserve your seat</h2>
+            <p>Choose your seat for a more comfortable commute.</p>
+          </div>
+          <button class="icon-close" type="button" onclick="closePaymentModal()" aria-label="Close">
+            &times;
+          </button>
+        </div>
+
+        <div class="trip-bar">
+          <span class="trip-icon" aria-hidden="true">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.9"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <rect x="5" y="2.5" width="14" height="17" rx="3"></rect>
+              <path d="M5 12h14"></path>
+              <path d="M8 6.5h2.5M13.5 6.5H16"></path>
+              <circle cx="8.7" cy="15.8" r="1.15" fill="currentColor" stroke="none"></circle>
+              <circle cx="15.3" cy="15.8" r="1.15" fill="currentColor" stroke="none"></circle>
+            </svg>
+          </span>
+          <div class="trip-copy">
+            <strong>BUS-01 &middot; Itahari Chowk &rarr; IIC campus</strong>
+            <span
+              >Route R01 &middot; <span id="seat-trip-date">03 Nov 2026</span> &middot; 08:30
+              AM</span
+            >
+          </div>
+          <span class="status-pill">Active</span>
+        </div>
+
+        <div class="seat-modal-body">
+          <div class="seat-map-panel">
+            <div class="seat-map-head">
+              <span>FRONT OF BUS</span>
+              <span class="steering" aria-hidden="true">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <circle cx="12" cy="12" r="9"></circle>
+                  <circle cx="12" cy="12" r="2.4"></circle>
+                  <path d="M12 3v6.6M4.2 16.8l5.7-3.3M19.8 16.8l-5.7-3.3"></path>
+                </svg>
+              </span>
+            </div>
+
+            <div class="seat-grid" id="seat-grid"></div>
+
+            <div class="seat-legend-row">
+              <span><i class="legend available"></i> Available</span>
+              <span><i class="legend selected"></i> Selected</span>
+              <span><i class="legend reserved"></i> Reserved</span>
+            </div>
+            <p class="seat-counts" id="seat-counts">
+              1 available &middot; 1 selected &middot; 6 reserved
+            </p>
+          </div>
+
+          <div class="seat-detail">
+            <div class="selected-row">
+              <div>
+                <span class="mini-label">Selected seat</span>
+                <div class="selected-seat" id="modal-seat-number">A3</div>
+              </div>
+              <span class="seat-position" id="modal-seat-position">Window &middot; Left side</span>
+            </div>
+
+            <div class="hold-note" id="hold-note">
+              <strong>Hold expires in <span id="hold-timer">10:00</span></strong>
+              <span>Complete payment to secure <b id="hold-seat-label">A3</b>.</span>
+            </div>
+
+            <div class="hold-note is-confirmed" id="confirmed-note" hidden>
+              <strong>Reservation confirmed</strong>
+              <span>Seat <b id="confirmed-seat-label">A3</b> is confirmed for this trip.</span>
+            </div>
+
+            <div class="trip-stops">
+              <h4>Pickup &amp; drop-off</h4>
+              <label class="trip-stop-row">
+                <span>Pickup</span>
+                <select
+                  id="seat-boarding-stop"
+                  class="form-input trip-stop-select"
+                  onchange="onSeatBoardingStopChange()"
+                >
+                  <option value="">Loading pickup points…</option>
+                </select>
+              </label>
+              <label class="trip-stop-row">
+                <span>Drop-off</span>
+                <select
+                  id="seat-drop-stop"
+                  class="form-input trip-stop-select"
+                  onchange="onSeatDropStopChange()"
+                >
+                  <option value="">Loading drop-off points…</option>
+                </select>
+              </label>
+              <p class="trip-stop-hint" id="seat-trip-hint">
+                Choose where you’ll board and get off. Your fare updates automatically.
+              </p>
+            </div>
+
+            <div class="payment-section">
+              <h4>Payment method</h4>
+              <label class="payment-option selected">
+                <input
+                  type="radio"
+                  name="seatPayment"
+                  value="RFID_CARD"
+                  checked
+                  onchange="updateSeatPayment(this)"
+                />
+                <span class="radio-dot"></span>
+                <span class="payment-copy">
+                  <strong>RFID wallet</strong>
+                  <small>NPR <span id="seat-wallet-balance">500</span> available</small>
+                </span>
+              </label>
+              <label class="payment-option">
+                <input
+                  type="radio"
+                  name="seatPayment"
+                  value="WALLETS_BANK"
+                  onchange="updateSeatPayment(this)"
+                />
+                <span class="radio-dot"></span>
+                <span class="payment-copy">
+                  <strong>Wallets &amp; Bank Pay</strong>
+                  <small>Choose a local method</small>
+                </span>
+              </label>
+              <div class="wallet-bank-select-wrap" id="wallet-bank-select-wrap" hidden>
+                <label class="field wallet-bank-field">
+                  <span>Payment method</span>
+                  <select
+                    id="wallet-bank-method"
+                    class="form-input trip-stop-select"
+                    onchange="selectWalletBankMethod(this.value)"
+                  >
+                    <option value="ESEWA">eSewa</option>
+                    <option value="KHALTI">Khalti</option>
+                    <option value="BANK">Bank transfer</option>
+                    <option value="IMEPAY">IME Pay</option>
+                  </select>
+                </label>
+              </div>
+            </div>
+
+            <div class="total-row">
+              <span>Total fare</span>
+              <strong id="modal-fare">NPR 50</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-foot">
+          <button class="btn btn-outline" type="button" onclick="closePaymentModal()">
+            Cancel
+          </button>
+          <button
+            class="btn btn-primary"
+            type="button"
+            id="btn-confirm-reservation"
+            onclick="confirmReservation()"
+          >
+            Confirm Reservation
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================================
+       COLLEGE FEE PASS MODAL — Wireframe 05
+       ============================================================ -->
+    <div class="modal-overlay" id="college-fee-modal">
+      <div
+        class="modal-card fee-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="fee-modal-title"
+      >
+        <div class="modal-head">
+          <div>
+            <h2 id="fee-modal-title">College Fee Pass</h2>
+            <p>Manage your student transit pass and payment.</p>
+          </div>
+          <button
+            class="icon-close"
+            type="button"
+            onclick="closeCollegeFeeModal()"
+            aria-label="Close"
+          >
+            &times;
+          </button>
+        </div>
+
+        <div class="pass-card">
+          <div class="pass-card-head">
+            <span class="pass-kicker">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.9"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="m22 9.5-10-5-10 5 10 5 10-5Z"></path>
+                <path d="M6 11.5v5c0 1.2 2.7 2.5 6 2.5s6-1.3 6-2.5v-5"></path>
+              </svg>
+              Student Transit Pass
+            </span>
+            <span class="pass-active" id="pass-badge">Active</span>
+          </div>
+          <h3 class="pass-name" id="pass-student-name">Shubham Sedai</h3>
+          <p class="pass-id">Student ID: <span id="pass-student-id">25028947</span></p>
+          <p class="pass-college">
+            Itahari International College<br />London Metropolitan University
+          </p>
+          <div class="pass-card-foot">
+            <span>Current pass &middot; <b id="pass-current-type">Monthly</b></span>
+            <span>Valid until <b id="pass-valid-until">30 Nov 2026</b></span>
+          </div>
+        </div>
+
+        <div class="fee-block">
+          <h4>Choose a pass</h4>
+          <div class="pass-options">
+            <button
+              type="button"
+              class="pass-opt active"
+              data-pass="MONTHLY_PASS"
+              onclick="selectPass(this)"
+            >
+              Monthly
+            </button>
+            <button
+              type="button"
+              class="pass-opt"
+              data-pass="SEMESTER_PASS"
+              onclick="selectPass(this)"
+            >
+              Semester
+            </button>
+            <button
+              type="button"
+              class="pass-opt"
+              data-pass="ANNUAL_PASS"
+              onclick="selectPass(this)"
+            >
+              Annual
+            </button>
+          </div>
+        </div>
+
+        <div class="fee-block">
+          <h4>Payment gateway</h4>
+          <div class="gateway-options">
+            <button
+              type="button"
+              class="gateway-opt selected"
+              id="gw-esewa"
+              onclick="selectGateway('ESEWA')"
+            >
+              <i class="radio-dot"></i> eSewa
+            </button>
+            <button
+              type="button"
+              class="gateway-opt"
+              id="gw-khalti"
+              onclick="selectGateway('KHALTI')"
+            >
+              <i class="radio-dot"></i> Khalti
+            </button>
+            <button
+              type="button"
+              class="gateway-opt"
+              id="gw-stripe"
+              onclick="selectGateway('STRIPE')"
+            >
+              <i class="radio-dot"></i> Stripe
+            </button>
+            <button
+              type="button"
+              class="gateway-opt"
+              id="gw-razorpay"
+              onclick="selectGateway('RAZORPAY')"
+            >
+              <i class="radio-dot"></i> Razorpay
+            </button>
+          </div>
+        </div>
+
+        <div class="fee-summary">
+          <div class="fee-line">
+            <span id="fee-summary-label">Monthly pass &middot; 01&ndash;30 Nov 2026</span
+            ><strong id="fee-amount">NPR 2,500</strong>
+          </div>
+          <div class="fee-line"><span>Processing fee</span><strong>NPR 0</strong></div>
+          <div class="fee-total">
+            <span>Total payment</span><strong id="fee-total">NPR 2,500</strong>
+          </div>
+        </div>
+
+        <button
+          class="btn btn-primary btn-block btn-lg"
+          type="button"
+          id="btn-pay-college-fee"
+          onclick="processCollegeFeePayment()"
+        >
+          Confirm Payment
+        </button>
+      </div>
+    </div>
+
+    <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+
+    <!-- Legacy/demo controls kept for existing app functions (not shown in the UI) -->
+    <div class="dev-tools" hidden>
+      <button id="btn-broadcast-device" onclick="toggleDeviceDriverMode()">Driver Mode</button>
+      <select id="rfid-card-select">
+        <option value="E2806894">Student Shubham (UID: E2806894 | Bal: Rs. 425)</option>
+        <option value="A1B2C3D4">Commuter Sunita (UID: A1B2C3D4 | Bal: Rs. 50)</option>
+      </select>
+      <button onclick="performRfidTap()">Tap RFID Card Onboard</button>
+    </div>
+
+    <!-- ===== Application JavaScript (Modular) ===== -->
+    <!-- socket.js MUST load first (defines logActivity + socket listeners) -->
+    <script src="/js/socket.js"></script>
+    <script src="/js/auth.js"></script>
+    <script src="/js/admin.js"></script>
+    <script src="/js/map.js"></script>
+    <script src="/js/seats.js"></script>
+    <script src="/js/rfid.js"></script>
+    <script src="/js/collegeFees.js"></script>
+
+    <!-- Initialize on page load -->
+    <script>
+      const dashboardDate = document.getElementById('dashboard-date');
+      if (dashboardDate) {
+        dashboardDate.innerText = new Date().toLocaleDateString('en-GB', {
+          weekday: 'long',
+          day: 'numeric',
+          month: 'long',
+          year: 'numeric',
+        });
+      }
+
+      initAuth();
+      loadSeats();
+      loadSeatRouteStops();
+      initDeviceLocation();
+    </script>
+  </body>
+</html>
