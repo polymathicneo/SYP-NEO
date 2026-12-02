@@ -3,7 +3,7 @@
  * Project: Smart Bus Transit & College Fee System
  */
 
-import { query, getDbMode, transaction } from '../connection.js';
+import { getDbMode, transaction } from '../connection.js';
 import { memoryStore, findUserByRfid } from '../memoryStore.js';
 
 /**

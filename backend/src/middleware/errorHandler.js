@@ -3,7 +3,7 @@
  * Project: Smart Bus Transit & College Fee System
  */
 
-export function errorHandler(err, req, res, next) {
+export function errorHandler(err, req, res, _next) {
   console.error('[ERROR]', err);
 
   // Validation errors

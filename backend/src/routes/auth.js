@@ -36,7 +36,8 @@ function generateToken(user) {
  * Sanitize user object for client response (remove password_hash)
  */
 function sanitizeUser(user) {
-  const { password_hash, ...safeUser } = user;
+  const safeUser = { ...user };
+  delete safeUser.password_hash;
   return safeUser;
 }
 

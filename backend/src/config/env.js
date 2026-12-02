@@ -26,14 +26,6 @@ function getEnvInt(key, defaultValue = undefined, required = false) {
   return parsed;
 }
 
-function getEnvBool(key, defaultValue = false) {
-  const value = process.env[key];
-  if (value === undefined || value === '') {
-    return defaultValue;
-  }
-  return value.toLowerCase() === 'true' || value === '1';
-}
-
 export const config = {
   server: {
     port: getEnvInt('PORT', 5000),
